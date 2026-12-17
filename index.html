@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>K. Rajesh — SDE Intern & Full-Stack Developer</title>
-<meta name="description" content="Portfolio of K. Rajesh — CSE student at Centurion University, SDE Intern at Bluestock Fintech. Web, cloud, robotics & IoT projects." />
+<title>K. Rajesh — Frontend Developer, Cloud &amp; IoT Engineer</title>
+<meta name="description" content="Portfolio of K. Rajesh — CSE student at Centurion University. Former Frontend Developer Intern at Hexmon Technology Pvt. Ltd. and SDE Intern at Bluestock Fintech. React, TypeScript, AWS, Terraform, AI &amp; IoT." />
 <meta name="author" content="K. Rajesh" />
-<meta property="og:title" content="K. Rajesh — Portfolio" />
-<meta property="og:description" content="SDE Intern, full-stack learner, and IoT tinkerer based in Odisha, India." />
+<meta property="og:title" content="K. Rajesh — Frontend &amp; Cloud Portfolio" />
+<meta property="og:description" content="Frontend Developer &amp; Cloud builder (React, TypeScript, Vite, AWS, Terraform) with experience at Hexmon Technology and Bluestock Fintech." />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
@@ -36,7 +36,7 @@
           accent: 'var(--accent)',
         },
         boxShadow: {
-           glow: '0 0 30px -5px var(--primary)',
+          glow: '0 0 30px -5px var(--primary)',
           cardGlow: '0 10px 30px -15px rgba(0,0,0,0.7)'
         },
       },
@@ -77,7 +77,7 @@
   .font-mono{font-family:"JetBrains Mono", ui-monospace, monospace}
   .icon{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-0.125em}
 
-  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: var(--background); }
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
@@ -85,7 +85,7 @@
   .tilt-card {
     transform-style: preserve-3d;
     perspective: 1000px;
-    transition: transform 0.1s ease, border-color 0.3s ease;
+    transition: transform 0.12s ease, border-color 0.3s ease;
   }
 
   /* LetterGlitch background */
@@ -94,7 +94,7 @@
     inset:0;
     z-index:0;
     overflow:hidden;
-    opacity:0.16;
+    opacity:0.15;
     pointer-events:none;
   }
   #glitch-bg-wrap canvas{
@@ -140,6 +140,23 @@
   @media (hover:none), (pointer:coarse){
     .target-cursor-wrapper{ display:none; }
   }
+
+  @media print {
+    #glitch-bg-wrap, #target-cursor, #progress-bar, #cmd-palette-modal, #project-modal, #toast-container, header, footer, #terminal-section {
+      display: none !important;
+    }
+    body {
+      background: #fff !important;
+      color: #111 !important;
+    }
+    * {
+      color: #111 !important;
+      border-color: #ddd !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    section { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+  }
 </style>
 </head>
 <body class="min-h-screen relative selection:bg-amber-500/20">
@@ -159,6 +176,33 @@
 </div>
 
 <div id="progress-bar" class="fixed top-0 left-0 h-[3px] z-[60] transition-all duration-75 w-0" style="background: var(--primary)"></div>
+
+<!-- Toast notifications -->
+<div id="toast-container" class="fixed bottom-5 right-5 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+<!-- Command Palette Modal -->
+<div id="cmd-palette-modal" class="fixed inset-0 z-[90] hidden items-start justify-center pt-20 sm:pt-28 px-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Command Palette">
+  <div class="w-full max-w-xl rounded-xl border shadow-2xl overflow-hidden" style="border-color:var(--border); background:var(--card)">
+    <div class="flex items-center gap-3 px-4 py-3 border-b" style="border-color:var(--border)">
+      <svg class="icon text-[color:var(--primary)]"><use href="#i-search"/></svg>
+      <input id="cmd-input" type="text" placeholder="Type a command, section, or action..." class="w-full bg-transparent text-sm outline-none text-[color:var(--foreground)] placeholder:text-[color:var(--muted-foreground)]" autocomplete="off" />
+      <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--border)] text-[color:var(--muted-foreground)]">ESC</kbd>
+    </div>
+    <div id="cmd-results" class="max-h-72 overflow-y-auto p-2 space-y-1 font-mono text-xs"></div>
+    <div class="flex items-center justify-between px-4 py-2 border-t text-[11px] font-mono text-[color:var(--muted-foreground)]" style="border-color:var(--border); background:color-mix(in oklch, var(--background) 55%, transparent)">
+      <span>Navigate: ↑↓ · Run: Enter</span>
+      <span>Toggle: Ctrl+K / ⌘K</span>
+    </div>
+  </div>
+</div>
+
+<!-- Project Blueprint Modal -->
+<div id="project-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+  <div class="w-full max-w-2xl rounded-2xl border p-6 sm:p-8 shadow-2xl relative max-h-[88vh] overflow-y-auto" style="border-color:var(--border); background:var(--card)">
+    <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-4 right-4 grid h-8 w-8 place-items-center rounded-md border text-sm hover:border-[color:var(--primary)]" style="border-color:var(--border); color:var(--muted-foreground)">✕</button>
+    <div id="project-modal-body"></div>
+  </div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -180,14 +224,18 @@
     <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
     <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/><line x1="7" y1="16" x2="17" y2="16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
   </defs>
 </svg>
 
-<header class="sticky top-0 z-50 border-b border-[color:var(--border)]/40 backdrop-blur-xl" style="background:color-mix(in oklch, var(--background) 70%, transparent)">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-8">
+<header class="sticky top-0 z-50 border-b border-[color:var(--border)]/40 backdrop-blur-xl" style="background:color-mix(in oklch, var(--background) 74%, transparent)">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 sm:px-8">
     <a href="#top" class="flex items-center gap-2 font-mono text-sm group">
       <span class="grid h-8 w-8 place-items-center rounded-md font-bold transition-transform group-hover:scale-110" style="background:var(--primary);color:var(--primary-foreground)">KR</span>
-      <span class="hidden sm:inline transition-colors group-hover:text-[color:var(--foreground)]" style="color:var(--muted-foreground)">K-rajesh.dev</span>
+      <span class="hidden sm:inline transition-colors group-hover:text-[color:var(--foreground)]" style="color:var(--muted-foreground)">k-rajesh.dev</span>
     </a>
     <nav class="hidden gap-6 md:flex items-center">
       <a href="#about" class="text-sm transition-colors hover:text-[color:var(--foreground)]" style="color:var(--muted-foreground)">About</a>
@@ -195,20 +243,27 @@
       <a href="#projects" class="text-sm transition-colors hover:text-[color:var(--foreground)]" style="color:var(--muted-foreground)">Projects</a>
       <a href="#terminal-section" class="text-sm transition-colors hover:text-[color:var(--foreground)]" style="color:var(--muted-foreground)">Terminal</a>
       <a href="#skills" class="text-sm transition-colors hover:text-[color:var(--foreground)]" style="color:var(--muted-foreground)">Skills</a>
+      <a href="#certifications" class="text-sm transition-colors hover:text-[color:var(--foreground)]" style="color:var(--muted-foreground)">Certs</a>
       <a href="#contact" class="text-sm transition-colors hover:text-[color:var(--foreground)]" style="color:var(--muted-foreground)">Contact</a>
     </nav>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-2.5">
+      <button onclick="openCommandPalette()" class="cursor-target hidden sm:inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors hover:border-[color:var(--primary)]" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 70%, transparent); color:var(--muted-foreground)" title="Open Command Palette">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <span>Quick Jump</span>
+        <kbd class="rounded bg-neutral-800 px-1 text-[10px] text-neutral-300">Ctrl+K</kbd>
+      </button>
+
       <div class="flex items-center gap-1.5 bg-neutral-900/60 p-1.5 rounded-md border border-[color:var(--border)]">
-        <button onclick="setAccent('gold')" class="w-3 h-3 rounded-full bg-amber-400" title="Amber Accent"></button>
-        <button onclick="setAccent('cyan')" class="w-3 h-3 rounded-full bg-cyan-400" title="Cyan Accent"></button>
-        <button onclick="setAccent('purple')" class="w-3 h-3 rounded-full bg-purple-400" title="Purple Accent"></button>
+        <button onclick="setAccent('gold')" class="w-3 h-3 rounded-full bg-amber-400 transition-transform hover:scale-125" title="Amber Accent"></button>
+        <button onclick="setAccent('cyan')" class="w-3 h-3 rounded-full bg-cyan-400 transition-transform hover:scale-125" title="Cyan Accent"></button>
+        <button onclick="setAccent('purple')" class="w-3 h-3 rounded-full bg-purple-400 transition-transform hover:scale-125" title="Purple Accent"></button>
       </div>
 
       <a href="#contact"
          class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-all hover:bg-[color:var(--primary)] hover:text-[color:var(--primary-foreground)] hover:shadow-glow"
          style="border-color:color-mix(in oklch, var(--primary) 40%, transparent); background:color-mix(in oklch, var(--primary) 10%, transparent); color:var(--primary)">
-        Get in touch <svg class="icon" style="font-size:.875rem"><use href="#i-arrow"/></svg>
+        Connect <svg class="icon" style="font-size:.875rem"><use href="#i-arrow"/></svg>
       </a>
     </div>
   </div>
@@ -216,95 +271,162 @@
 
 <main class="relative z-[1] mx-auto max-w-6xl px-6 sm:px-8">
 
-  <section id="top" class="relative py-24 sm:py-32">
+  <!-- HERO -->
+  <section id="top" class="relative py-20 sm:py-28">
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-center gap-3">
-        <span class="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 50%, transparent); color:var(--muted-foreground)">
+        <span class="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 60%, transparent); color:var(--muted-foreground)">
           <span class="h-2 w-2 animate-pulse rounded-full" style="background:var(--primary)"></span>
-          Available for full stack opportunities
+          Open to Frontend, Cloud &amp; Full-Stack Opportunities
         </span>
-        <span id="time-ticker" class="font-mono text-xs opacity-60 bg-neutral-900/40 border border-neutral-800/80 px-2 py-1 rounded-md"></span>
+        <span id="time-ticker" class="font-mono text-xs opacity-75 bg-neutral-900/50 border border-neutral-800/80 px-2.5 py-1 rounded-md"></span>
 
-        <span class="hidden lg:inline-flex items-center gap-2 font-mono text-xs text-neutral-500 bg-neutral-900/40 border border-neutral-800/80 px-2.5 py-1 rounded-md">
+        <span class="hidden lg:inline-flex items-center gap-2 font-mono text-xs text-neutral-400 bg-neutral-900/40 border border-neutral-800/80 px-2.5 py-1 rounded-md">
           <svg class="icon"><use href="#i-keyboard"/></svg>
-          Hotkeys: <kbd class="px-1 bg-neutral-800 text-neutral-300 rounded border border-neutral-700">T</kbd> Terminal · <kbd class="px-1 bg-neutral-800 text-neutral-300 rounded border border-neutral-700">P</kbd> Cycle Filter
+          <kbd class="px-1 bg-neutral-800 text-neutral-200 rounded border border-neutral-700">Ctrl+K</kbd> Palette ·
+          <kbd class="px-1 bg-neutral-800 text-neutral-200 rounded border border-neutral-700">T</kbd> Terminal ·
+          <kbd class="px-1 bg-neutral-800 text-neutral-200 rounded border border-neutral-700">P</kbd> Filter
         </span>
       </div>
 
       <h1 class="text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl md:text-8xl">
         K. Rajesh.<br/>
-        <span class="text-gradient inline-block min-w-[300px]" id="typewriter-text"></span><br/>
-        <span style="color:var(--muted-foreground)">user-centric software.</span>
+        <span class="text-gradient inline-block min-w-[280px]" id="typewriter-text"></span><br/>
+        <span style="color:var(--muted-foreground)">cloud-native software.</span>
       </h1>
-      <p class="max-w-2xl text-lg sm:text-xl" style="color:var(--muted-foreground)">
-        Computer Science Engineering student at Centurion University and Frontend UI/UX Developer Intern at Hexmon Technologies. I work across web systems, cloud infrastructure, robotics, and IoT.
+      <p class="max-w-2xl text-lg sm:text-xl leading-relaxed" style="color:var(--muted-foreground)">
+        Computer Science Engineering student at Centurion University with completed internships as a <span class="text-[color:var(--foreground)] font-medium">Frontend Developer Intern</span> at Hexmon Technology Pvt. Ltd. and <span class="text-[color:var(--foreground)] font-medium">SDE Intern</span> at Bluestock Fintech — building responsive apps with <span class="font-mono text-sm text-[color:var(--primary)]">React · TypeScript · Vite</span> alongside AWS cloud &amp; ESP32 IoT systems.
       </p>
+
+      <!-- Quick metric bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl pt-1">
+        <div class="rounded-lg border px-3.5 py-2.5" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 55%, transparent)">
+          <p class="font-mono text-[11px] uppercase tracking-wider" style="color:var(--muted-foreground)">Internships</p>
+          <p class="text-lg font-bold text-[color:var(--primary)]">2 Completed</p>
+        </div>
+        <div class="rounded-lg border px-3.5 py-2.5" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 55%, transparent)">
+          <p class="font-mono text-[11px] uppercase tracking-wider" style="color:var(--muted-foreground)">Projects</p>
+          <p class="text-lg font-bold">5 Shipped</p>
+        </div>
+        <div class="rounded-lg border px-3.5 py-2.5" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 55%, transparent)">
+          <p class="font-mono text-[11px] uppercase tracking-wider" style="color:var(--muted-foreground)">Certifications</p>
+          <p class="text-lg font-bold">10 Verified</p>
+        </div>
+        <div class="rounded-lg border px-3.5 py-2.5" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 55%, transparent)">
+          <p class="font-mono text-[11px] uppercase tracking-wider" style="color:var(--muted-foreground)">B.Tech GPA</p>
+          <p class="text-lg font-bold">7.9 <span class="text-xs font-normal text-[color:var(--muted-foreground)]">/ 10</span></p>
+        </div>
+      </div>
+
       <div class="mt-2 flex flex-wrap gap-3">
-        <a href="#projects" class="inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-all hover:opacity-90 hover:scale-[1.02] hover:shadow-glow" style="background:var(--primary);color:var(--primary-foreground)">
-          See my work <svg class="icon"><use href="#i-arrow"/></svg>
+        <a href="#projects" class="cursor-target inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-all hover:opacity-90 hover:scale-[1.02] hover:shadow-glow" style="background:var(--primary);color:var(--primary-foreground)">
+          Explore Projects <svg class="icon"><use href="#i-arrow"/></svg>
         </a>
-        <a href="#terminal-section" class="inline-flex items-center gap-2 rounded-md border px-5 py-2.5 text-sm font-semibold transition-all hover:bg-neutral-800" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 50%, transparent); color:var(--foreground)">
+        <a href="#terminal-section" class="cursor-target inline-flex items-center gap-2 rounded-md border px-5 py-2.5 text-sm font-semibold transition-all hover:bg-neutral-800" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 50%, transparent); color:var(--foreground)">
           Try Terminal <svg class="icon"><use href="#i-terminal"/></svg>
         </a>
+        <a href="./K_Rajesh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="cursor-target inline-flex items-center gap-2 rounded-md border px-4 py-2.5 text-sm font-medium transition-all hover:border-[color:var(--primary)]" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 40%, transparent); color:var(--muted-foreground)">
+          <svg class="icon"><use href="#i-print"/></svg> Print Resume
+        </a>
       </div>
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs" style="color:var(--muted-foreground)">
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs" style="color:var(--muted-foreground)">
         <span class="flex items-center gap-1.5 hover:text-[color:var(--foreground)] transition-colors"><svg class="icon"><use href="#i-pin"/></svg> Khurda, Odisha, India</span>
-        <a href="tel:+917855021303" class="flex items-center gap-1.5 hover:text-[color:var(--foreground)] transition-colors"><svg class="icon"><use href="#i-phone"/></svg> +91 7855021303</a>
-        <a href="mailto:rajeshkumar23112006@gmail.com" class="flex items-center gap-1.5 hover:text-[color:var(--foreground)] transition-colors"><svg class="icon"><use href="#i-mail"/></svg> rajeshkumar23112006@gmail.com</a>
+        <button onclick="copyText('+91 7855021303', 'Phone number')" class="flex items-center gap-1.5 hover:text-[color:var(--primary)] transition-colors"><svg class="icon"><use href="#i-phone"/></svg> +91 7855021303</button>
+        <button onclick="copyText('rajeshkumar23112006@gmail.com', 'Email address')" class="flex items-center gap-1.5 hover:text-[color:var(--primary)] transition-colors"><svg class="icon"><use href="#i-mail"/></svg> rajeshkumar23112006@gmail.com</button>
+        <a href="https://github.com/Rajesh-kumar2" target="_blank" rel="noreferrer" class="flex items-center gap-1.5 hover:text-[color:var(--primary)] transition-colors"><svg class="icon"><use href="#i-github"/></svg> github.com/Rajesh-kumar2</a>
       </div>
     </div>
   </section>
 
-  <section id="about" class="border-t py-20 sm:py-28" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
-    <div class="mb-12 flex flex-col gap-2">
-      <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">01 — About</span>
-      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">A short profile</h2>
+  <!-- 01 ABOUT -->
+  <section id="about" class="border-t py-20 sm:py-24" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
+    <div class="mb-10 flex flex-col gap-2">
+      <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">01 — Profile</span>
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Engineering across web, cloud &amp; hardware</h2>
     </div>
-    <div class="grid gap-10 md:grid-cols-3">
-      <div class="md:col-span-2">
-        <p class="text-lg leading-relaxed" id="about-typetext" style="color:var(--muted-foreground); min-height:8.5rem"></p>
+    <div class="grid gap-8 md:grid-cols-3">
+      <div class="md:col-span-2 flex flex-col justify-between gap-6">
+        <p class="text-lg leading-relaxed" id="about-typetext" style="color:var(--muted-foreground); min-height:7.5rem"></p>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg border p-4" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 45%, transparent)">
+            <p class="font-mono text-xs" style="color:var(--primary)">Frontend Craft</p>
+            <p class="mt-1 text-sm font-medium">React.js, TypeScript, Vite &amp; offline-first IndexedDB UI</p>
+          </div>
+          <div class="rounded-lg border p-4" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 45%, transparent)">
+            <p class="font-mono text-xs" style="color:var(--primary)">Cloud &amp; IaC</p>
+            <p class="mt-1 text-sm font-medium">AWS (S3, Lightsail, CloudWatch), Terraform &amp; Vercel</p>
+          </div>
+          <div class="rounded-lg border p-4" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 45%, transparent)">
+            <p class="font-mono text-xs" style="color:var(--primary)">Robotics &amp; AI</p>
+            <p class="mt-1 text-sm font-medium">ESP32-CAM gait control, Agentic AI &amp; ML classification</p>
+          </div>
+        </div>
       </div>
-      <div class="cursor-target rounded-lg border p-6 transition-transform hover:scale-[1.02] shadow-cardGlow" style="border-color:var(--border);background:var(--card)">
-        <p class="font-mono text-xs uppercase tracking-widest" style="color:var(--muted-foreground)">Currently</p>
-        <p class="mt-2 font-semibold">B.Tech CSE @ Centurion University</p>
-        <p class="text-sm" style="color:var(--muted-foreground)">2024 — 2028 · GPA 7.90</p>
-        <div class="mt-4 flex flex-wrap gap-2 font-mono text-xs" style="color:var(--primary)">
-          <svg class="icon mt-0.5"><use href="#i-lang"/></svg>
-          <span>English · Hindi · Telugu · Odia</span>
+      <div class="cursor-target rounded-xl border p-6 transition-transform hover:scale-[1.01] shadow-cardGlow flex flex-col justify-between" style="border-color:var(--border);background:var(--card)">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">Profile Snapshot</p>
+          <p class="mt-3 font-semibold text-lg">B.Tech CSE @ Centurion University</p>
+          <p class="text-sm mt-1" style="color:var(--muted-foreground)">2024 — 2028 · GPA 7.9</p>
+          <div class="mt-4 pt-4 border-t" style="border-color:var(--border)">
+            <p class="font-mono text-xs uppercase tracking-widest" style="color:var(--muted-foreground)">Recent Internship</p>
+            <p class="mt-1 text-sm font-medium">Frontend Developer Intern</p>
+            <p class="text-xs" style="color:var(--primary)">Hexmon Technology Pvt. Ltd. · Jul 2026 – Oct 2026</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t flex items-start gap-2 font-mono text-xs" style="border-color:var(--border); color:var(--primary)">
+          <svg class="icon mt-0.5 shrink-0"><use href="#i-lang"/></svg>
+          <span>English · Hindi · Telugu · Odia (All Fluent)</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="experience" class="border-t py-20 sm:py-28" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
-    <div class="mb-12 flex flex-col gap-2">
-      <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">02 — Experience</span>
-      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Where I've worked</h2>
+  <!-- 02 EXPERIENCE -->
+  <section id="experience" class="border-t py-20 sm:py-24" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
+    <div class="mb-10 flex flex-col gap-2">
+      <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">02 — Internship Experience</span>
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Where I've shipped product</h2>
     </div>
     <div class="space-y-8" id="exp-list"></div>
+
+    <!-- Interactive Hexmon Module Explorer -->
+    <div class="mt-8 rounded-xl border p-6 sm:p-8" style="border-color:color-mix(in oklch, var(--primary) 30%, var(--border)); background:color-mix(in oklch, var(--card) 55%, transparent)">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest" style="color:var(--primary)">Interactive Module Map · Hexmon Technology</span>
+          <h3 class="text-lg font-semibold mt-0.5">Explore the 8 modules built &amp; enhanced in React + TypeScript + Vite</h3>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded border w-fit" style="border-color:var(--border); color:var(--muted-foreground)">Click any module</span>
+      </div>
+      <div id="hexmon-module-pills" class="flex flex-wrap gap-2 mb-5"></div>
+      <div id="hexmon-module-detail" class="rounded-lg border p-4 sm:p-5 transition-all" style="border-color:var(--border); background:color-mix(in oklch, var(--background) 65%, transparent)"></div>
+    </div>
   </section>
 
-  <section id="projects" class="border-t py-20 sm:py-28" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
-    <div class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <!-- 03 PROJECTS -->
+  <section id="projects" class="border-t py-20 sm:py-24" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
+    <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div class="flex flex-col gap-2">
         <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">03 — Projects</span>
-        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Selected work</h2>
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Selected builds</h2>
       </div>
       <div class="flex flex-wrap gap-2 font-mono text-xs" id="filter-controls">
-        <button id="btn-filter-all" onclick="filterProjects('all')" class="filter-btn px-3 py-1.5 rounded-md border bg-neutral-800 border-neutral-700 text-white transition-all">All</button>
-        <button id="btn-filter-cloud" onclick="filterProjects('cloud')" class="filter-btn px-3 py-1.5 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">Cloud &amp; Deployment</button>
-        <button id="btn-filter-robotics" onclick="filterProjects('robotics')" class="filter-btn px-3 py-1.5 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">Robotics/IoT</button>
+        <button id="btn-filter-all" onclick="filterProjects('all')" class="filter-btn px-3 py-1.5 rounded-md border bg-neutral-800 border-neutral-700 text-white transition-all">All (5)</button>
+        <button id="btn-filter-cloud" onclick="filterProjects('cloud')" class="filter-btn px-3 py-1.5 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">Cloud &amp; AI</button>
+        <button id="btn-filter-robotics" onclick="filterProjects('robotics')" class="filter-btn px-3 py-1.5 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">Robotics / IoT</button>
         <button id="btn-filter-ml" onclick="filterProjects('ml')" class="filter-btn px-3 py-1.5 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">Machine Learning</button>
       </div>
     </div>
     <div class="grid gap-6 md:grid-cols-2" id="proj-list"></div>
   </section>
 
-  <section id="terminal-section" class="border-t py-20 sm:py-28" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
-    <div class="mb-12 flex flex-col gap-2">
+  <!-- 04 TERMINAL -->
+  <section id="terminal-section" class="border-t py-20 sm:py-24" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
+    <div class="mb-10 flex flex-col gap-2">
       <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">04 — Interactive Sandbox</span>
       <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Developer Terminal</h2>
-      <p class="text-sm max-w-xl" style="color:var(--muted-foreground)">Type directly into the console sandbox below to query my database endpoints in real time. (Or hit <kbd class="px-1 text-xs bg-neutral-800 rounded text-neutral-400">T</kbd> anywhere to focus)</p>
+      <p class="text-sm max-w-xl" style="color:var(--muted-foreground)">Query Rajesh's resume node directly. Supports <kbd class="px-1 text-xs bg-neutral-800 rounded text-neutral-300">Tab</kbd> autocomplete, <kbd class="px-1 text-xs bg-neutral-800 rounded text-neutral-300">↑/↓</kbd> history, and <kbd class="px-1 text-xs bg-neutral-800 rounded text-neutral-300">T</kbd> quick focus.</p>
     </div>
 
     <div class="w-full rounded-xl border overflow-hidden shadow-2xl" style="border-color:var(--border); background:#0c0e12">
@@ -315,57 +437,90 @@
           <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
           <span class="ml-2 font-medium">guest@k-rajesh.dev:~</span>
         </div>
-        <span>bash 5.2</span>
+        <div class="flex items-center gap-2">
+          <button onclick="runTerminalCmd('help')" class="hover:text-white transition-colors">help</button>
+          <span>·</span>
+          <button onclick="runTerminalCmd('projects')" class="hover:text-white transition-colors">projects</button>
+          <span>·</span>
+          <button onclick="runTerminalCmd('certs')" class="hover:text-white transition-colors">certs</button>
+          <span>·</span>
+          <button onclick="runTerminalCmd('clear')" class="hover:text-white transition-colors">clear</button>
+        </div>
       </div>
-      <div id="terminal-body" class="p-5 font-mono text-xs sm:text-sm h-64 overflow-y-auto space-y-2 text-emerald-400/90 selection:bg-emerald-500/20">
-        <div>Welcome to Rajesh's dynamic profile node. Type <span class="text-amber-400 font-bold">help</span> to view available system procedures.</div>
+      <div id="terminal-body" class="p-5 font-mono text-xs sm:text-sm h-72 overflow-y-auto space-y-2 text-emerald-400/90 selection:bg-emerald-500/20">
+        <div>Welcome to K. Rajesh's interactive profile shell. Type <span class="text-amber-400 font-bold">help</span> to view all commands.</div>
       </div>
       <div class="flex items-center gap-2 px-5 pb-5 font-mono text-xs sm:text-sm bg-transparent">
         <span class="text-cyan-400 shrink-0">k-rajesh.dev $</span>
-        <input type="text" id="terminal-input" class="w-full bg-transparent border-none outline-none text-white focus:ring-0 p-0" placeholder="Type a command..." autocomplete="off"/>
+        <input type="text" id="terminal-input" class="w-full bg-transparent border-none outline-none text-white focus:ring-0 p-0" placeholder="Try: whoami, experience, projects, certs, theme cyan..." autocomplete="off"/>
       </div>
     </div>
   </section>
 
-  <section id="skills" class="border-t py-20 sm:py-28" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
-    <div class="mb-12 flex flex-col gap-2">
+  <!-- 05 SKILLS & CERTIFICATIONS -->
+  <section id="skills" class="border-t py-20 sm:py-24" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
+    <div class="mb-10 flex flex-col gap-2">
       <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">05 — Skills</span>
-      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Tools &amp; tech I use</h2>
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Tools &amp; technologies</h2>
     </div>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="skills-list"></div>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2">
-      <div class="cursor-target rounded-xl border p-6 transition-all hover:scale-[1.01]" style="border-color:var(--border);background:color-mix(in oklch, var(--card) 50%, transparent)">
-        <p class="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">
-          <svg class="icon"><use href="#i-spark"/></svg> Soft Skills
-        </p>
-        <p style="color:var(--muted-foreground)">Teamwork · Communication · Creativity · Critical Problem-Solving</p>
-      </div>
-      <div class="cursor-target rounded-xl border p-6 transition-all hover:scale-[1.01]" style="border-color:var(--border);background:color-mix(in oklch, var(--card) 50%, transparent)">
-        <p class="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">
-          <svg class="icon"><use href="#i-award"/></svg> Certifications
-        </p>
-        <ul class="space-y-1.5 text-sm" id="certs-list"></ul>
+
+    <div class="mt-6 cursor-target rounded-xl border p-6 transition-all hover:scale-[1.005]" style="border-color:var(--border);background:color-mix(in oklch, var(--card) 50%, transparent)">
+      <p class="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">
+        <svg class="icon"><use href="#i-spark"/></svg> Soft Skills
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-md border px-3 py-1 text-xs" style="border-color:var(--border); color:var(--foreground)">Teamwork</span>
+        <span class="rounded-md border px-3 py-1 text-xs" style="border-color:var(--border); color:var(--foreground)">Communication</span>
+        <span class="rounded-md border px-3 py-1 text-xs" style="border-color:var(--border); color:var(--foreground)">Creativity</span>
+        <span class="rounded-md border px-3 py-1 text-xs" style="border-color:var(--border); color:var(--foreground)">Problem-Solving</span>
       </div>
     </div>
   </section>
 
-  <section id="education" class="border-t py-20 sm:py-28" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
-    <div class="mb-12 flex flex-col gap-2">
-      <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">06 — Education</span>
+  <!-- 06 CERTIFICATIONS -->
+  <section id="certifications" class="border-t py-20 sm:py-24" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
+    <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">06 — Certifications</span>
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Verified credentials</h2>
+      </div>
+      <div class="flex flex-wrap gap-2 font-mono text-xs" id="cert-filter-controls">
+        <button onclick="filterCerts('all')" id="cert-btn-all" class="px-2.5 py-1 rounded-md border bg-neutral-800 border-neutral-700 text-white transition-all">All (10)</button>
+        <button onclick="filterCerts('Oracle')" id="cert-btn-Oracle" class="px-2.5 py-1 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">Oracle</button>
+        <button onclick="filterCerts('Anthropic')" id="cert-btn-Anthropic" class="px-2.5 py-1 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">Anthropic</button>
+        <button onclick="filterCerts('AWS')" id="cert-btn-AWS" class="px-2.5 py-1 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">AWS</button>
+        <button onclick="filterCerts('IBM')" id="cert-btn-IBM" class="px-2.5 py-1 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">IBM</button>
+        <button onclick="filterCerts('Northopio')" id="cert-btn-Northopio" class="px-2.5 py-1 rounded-md border border-neutral-800 text-neutral-400 hover:text-white transition-all">Northopio</button>
+      </div>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2" id="certs-list"></div>
+  </section>
+
+  <!-- 07 EDUCATION -->
+  <section id="education" class="border-t py-20 sm:py-24" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
+    <div class="mb-10 flex flex-col gap-2">
+      <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">07 — Education</span>
       <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Academic background</h2>
     </div>
     <div class="space-y-4" id="edu-list"></div>
   </section>
 
-  <section id="contact" class="border-t py-24 sm:py-32" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
+  <!-- 08 CONTACT -->
+  <section id="contact" class="border-t py-20 sm:py-28" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
     <div class="cursor-target rounded-2xl border p-10 text-center sm:p-16 transition-all hover:border-[color:var(--primary)]/60 shadow-glow" style="border-color:color-mix(in oklch, var(--primary) 20%, transparent); background:color-mix(in oklch, var(--card) 60%, transparent)">
-      <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">07 — Contact</span>
+      <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">08 — Contact</span>
       <h2 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Let's build something together.</h2>
-      <p class="mx-auto mt-4 max-w-xl" style="color:var(--muted-foreground)">Open to production engineering opportunities, freelance architecture, and collaboration on custom cloud or edge IoT workflows.</p>
+      <p class="mx-auto mt-4 max-w-xl" style="color:var(--muted-foreground)">
+        Open to Frontend Developer / SDE roles, React &amp; TypeScript product engineering, AWS + Terraform cloud infrastructure, and robotics/IoT collaborations.
+      </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href="mailto:rajeshkumar23112006@gmail.com" class="inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-all hover:opacity-90 hover:scale-105 hover:shadow-glow" style="background:var(--primary);color:var(--primary-foreground)">
           <svg class="icon"><use href="#i-mail"/></svg> rajeshkumar23112006@gmail.com
         </a>
+        <button onclick="copyText('rajeshkumar23112006@gmail.com', 'Email address')" class="inline-flex items-center gap-2 rounded-md border px-4 py-2.5 text-sm font-semibold transition-all hover:border-[color:var(--primary)]" style="border-color:var(--border);background:color-mix(in oklch, var(--background) 60%, transparent)">
+          <svg class="icon"><use href="#i-copy"/></svg> Copy Email
+        </button>
         <a href="tel:+917855021303" class="inline-flex items-center gap-2 rounded-md border px-5 py-2.5 text-sm font-semibold transition-all hover:bg-neutral-800" style="border-color:var(--border);background:color-mix(in oklch, var(--background) 60%, transparent)">
           <svg class="icon"><use href="#i-phone"/></svg> +91 7855021303
         </a>
@@ -374,7 +529,7 @@
         <a href="https://linkedin.com/in/k-rajesh-4ba36a2a4" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-full border transition-all hover:text-[color:var(--primary)] hover:border-[color:var(--primary)] hover:scale-110" style="border-color:var(--border);color:var(--muted-foreground)">
           <svg class="icon"><use href="#i-linkedin"/></svg>
         </a>
-        <a href="https://github.com/Rajesh-kumar" target="_blank" rel="noreferrer" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-full border transition-all hover:text-[color:var(--primary)] hover:border-[color:var(--primary)] hover:scale-110" style="border-color:var(--border);color:var(--muted-foreground)">
+        <a href="https://github.com/Rajesh-kumar2" target="_blank" rel="noreferrer" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-full border transition-all hover:text-[color:var(--primary)] hover:border-[color:var(--primary)] hover:scale-110" style="border-color:var(--border);color:var(--muted-foreground)">
           <svg class="icon"><use href="#i-github"/></svg>
         </a>
       </div>
@@ -382,63 +537,91 @@
   </section>
 </main>
 
-<footer class="relative z-[1] mt-20 border-t" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
+<footer class="relative z-[1] mt-12 border-t" style="border-color:color-mix(in oklch, var(--border) 40%, transparent)">
   <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 sm:flex-row sm:px-8">
-    <p class="font-mono text-xs" style="color:var(--muted-foreground)">© <span id="yr"></span> K. Rajesh. Engineered with precision.</p>
-    <p class="font-mono text-xs" style="color:var(--muted-foreground)">Khurda, Odisha · India</p>
+    <p class="font-mono text-xs" style="color:var(--muted-foreground)">© <span id="yr"></span> K. Rajesh. Built with precision.</p>
+    <p class="font-mono text-xs" style="color:var(--muted-foreground)">Khurda, Odisha · India · github.com/Rajesh-kumar2</p>
   </div>
 </footer>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
+  /* =========================================================
+     Toast Helper & Clipboard Utility
+  ========================================================= */
+  function showToast(msg) {
+    const wrap = document.getElementById('toast-container');
+    const el = document.createElement('div');
+    el.className = 'pointer-events-auto rounded-lg border px-4 py-2.5 font-mono text-xs shadow-xl backdrop-blur-md transition-all';
+    el.style.borderColor = 'var(--primary)';
+    el.style.background = 'color-mix(in oklch, var(--card) 90%, transparent)';
+    el.style.color = 'var(--foreground)';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(8px)';
+      setTimeout(() => el.remove(), 250);
+    }, 2200);
+  }
+
+  function copyText(value, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(() => showToast(`Copied ${label}: ${value}`));
+    } else {
+      showToast(`${label}: ${value}`);
+    }
+  }
+
+  /* =========================================================
+     Theme Accent Switcher (syncs LetterGlitch too)
+  ========================================================= */
+  let glitchInstance = null;
   function setAccent(color) {
     const root = document.documentElement;
     if (color === 'gold') {
       root.style.setProperty('--primary', 'oklch(0.84 0.17 95)');
       root.style.setProperty('--accent', 'oklch(0.78 0.14 195)');
+      if (glitchInstance) glitchInstance.glitchColors = ['#3a3520', '#f2c94c', '#4fd1c5'];
     } else if (color === 'cyan') {
       root.style.setProperty('--primary', 'oklch(0.78 0.16 200)');
       root.style.setProperty('--accent', 'oklch(0.72 0.18 260)');
+      if (glitchInstance) glitchInstance.glitchColors = ['#183742', '#38bdf8', '#818cf8'];
     } else if (color === 'purple') {
       root.style.setProperty('--primary', 'oklch(0.70 0.21 310)');
       root.style.setProperty('--accent', 'oklch(0.80 0.12 140)');
+      if (glitchInstance) glitchInstance.glitchColors = ['#321c44', '#c084fc', '#4ade80'];
     }
+    showToast(`Theme accent switched to ${color.toUpperCase()}`);
   }
 
+  /* =========================================================
+     Scroll Progress & IST Live Clock
+  ========================================================= */
   window.addEventListener('scroll', () => {
     const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = (winScroll / height) * 100;
+    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
     document.getElementById('progress-bar').style.width = scrolled + '%';
   });
 
-  setInterval(() => {
+  function updateClock() {
     const options = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
     const localTime = new Date().toLocaleTimeString('en-US', options);
-    document.getElementById('time-ticker').innerHTML = `IST: ${localTime} · Active`;
-  }, 1000);
+    document.getElementById('time-ticker').textContent = `IST: ${localTime} · Active`;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
 
   /* =========================================================
-     TextType — vanilla JS port of the React Bits component
-     (same defaults/behavior, driven by GSAP for cursor blink)
+     TextType
   ========================================================= */
   class TextType {
     constructor(el, {
-      text,
-      typingSpeed = 50,
-      initialDelay = 0,
-      pauseDuration = 2000,
-      deletingSpeed = 30,
-      loop = true,
-      showCursor = true,
-      hideCursorWhileTyping = false,
-      cursorCharacter = '|',
+      text, typingSpeed = 50, initialDelay = 0, pauseDuration = 2000, deletingSpeed = 30,
+      loop = true, showCursor = true, hideCursorWhileTyping = false, cursorCharacter = '|',
       cursorBlinkDuration = 0.5,
-      textColors = [],
-      variableSpeed = null,
-      onSentenceComplete = null,
-      reverseMode = false,
     } = {}) {
       this.el = el;
       this.textArray = Array.isArray(text) ? text : [text];
@@ -451,16 +634,11 @@
       this.hideCursorWhileTyping = hideCursorWhileTyping;
       this.cursorCharacter = cursorCharacter;
       this.cursorBlinkDuration = cursorBlinkDuration;
-      this.textColors = textColors;
-      this.variableSpeed = variableSpeed;
-      this.onSentenceComplete = onSentenceComplete;
-      this.reverseMode = reverseMode;
 
       this.displayedText = '';
       this.currentCharIndex = 0;
       this.isDeleting = false;
       this.currentTextIndex = 0;
-      this.timeout = null;
 
       this.el.classList.add('text-type');
       this.contentSpan = document.createElement('span');
@@ -474,118 +652,71 @@
         this.el.appendChild(this.cursorSpan);
         gsap.set(this.cursorSpan, { opacity: 1 });
         gsap.to(this.cursorSpan, {
-          opacity: 0,
-          duration: this.cursorBlinkDuration,
-          repeat: -1,
-          yoyo: true,
-          ease: 'power2.inOut',
+          opacity: 0, duration: this.cursorBlinkDuration, repeat: -1, yoyo: true, ease: 'power2.inOut',
         });
       }
-
-      this.timeout = setTimeout(() => this._tick(), this.initialDelay);
-    }
-
-    _getRandomSpeed() {
-      if (!this.variableSpeed) return this.typingSpeed;
-      const { min, max } = this.variableSpeed;
-      return Math.random() * (max - min) + min;
-    }
-
-    _currentColor() {
-      if (!this.textColors.length) return 'inherit';
-      return this.textColors[this.currentTextIndex % this.textColors.length];
+      setTimeout(() => this._tick(), this.initialDelay);
     }
 
     _render() {
       this.contentSpan.textContent = this.displayedText;
-      this.contentSpan.style.color = this._currentColor();
       if (this.cursorSpan) {
         const typing = this.currentCharIndex < this.textArray[this.currentTextIndex].length && !this.isDeleting;
-        const hide = this.hideCursorWhileTyping && (typing || this.isDeleting);
-        this.cursorSpan.classList.toggle('text-type__cursor--hidden', hide);
+        this.cursorSpan.classList.toggle('text-type__cursor--hidden', this.hideCursorWhileTyping && (typing || this.isDeleting));
       }
     }
 
     _tick() {
       const currentText = this.textArray[this.currentTextIndex];
-      const processed = this.reverseMode ? currentText.split('').reverse().join('') : currentText;
-
       if (this.isDeleting) {
         if (this.displayedText === '') {
           this.isDeleting = false;
-          if (this.currentTextIndex === this.textArray.length - 1 && !this.loop) {
-            this._render();
-            return;
-          }
-          if (this.onSentenceComplete) this.onSentenceComplete(currentText, this.currentTextIndex);
+          if (this.currentTextIndex === this.textArray.length - 1 && !this.loop) { this._render(); return; }
           this.currentTextIndex = (this.currentTextIndex + 1) % this.textArray.length;
           this.currentCharIndex = 0;
           this._render();
-          this.timeout = setTimeout(() => this._tick(), this.pauseDuration);
+          setTimeout(() => this._tick(), this.pauseDuration);
         } else {
           this.displayedText = this.displayedText.slice(0, -1);
           this._render();
-          this.timeout = setTimeout(() => this._tick(), this.deletingSpeed);
+          setTimeout(() => this._tick(), this.deletingSpeed);
         }
       } else {
-        if (this.currentCharIndex < processed.length) {
-          this.displayedText += processed[this.currentCharIndex];
-          this.currentCharIndex += 1;
+        if (this.currentCharIndex < currentText.length) {
+          this.displayedText += currentText[this.currentCharIndex++];
           this._render();
-          const speed = this.variableSpeed ? this._getRandomSpeed() : this.typingSpeed;
-          this.timeout = setTimeout(() => this._tick(), speed);
-        } else if (this.textArray.length >= 1) {
-          if (!this.loop && this.currentTextIndex === this.textArray.length - 1) {
-            this._render();
-            return;
-          }
-          this.timeout = setTimeout(() => {
-            this.isDeleting = true;
-            this._tick();
-          }, this.pauseDuration);
+          setTimeout(() => this._tick(), this.typingSpeed);
+        } else {
+          if (!this.loop && this.currentTextIndex === this.textArray.length - 1) { this._render(); return; }
+          setTimeout(() => { this.isDeleting = true; this._tick(); }, this.pauseDuration);
         }
       }
     }
   }
 
   new TextType(document.getElementById('typewriter-text'), {
-    text: ["Building practical,", "Designing embedded,", "Optimizing scalable,", "Deploying standard,"],
-    typingSpeed: 80,
-    deletingSpeed: 40,
-    pauseDuration: 1800,
-    initialDelay: 1000,
-    loop: true,
-    showCursor: true,
-    cursorCharacter: '|',
-    cursorBlinkDuration: 0.5,
+    text: ['Building responsive,', 'Architecting AWS & IaC,', 'Deploying AI-powered,', 'Engineering robotic,'],
+    typingSpeed: 75, deletingSpeed: 38, pauseDuration: 1800, initialDelay: 700,
+    loop: true, showCursor: true, cursorCharacter: '|', cursorBlinkDuration: 0.5,
   });
 
   new TextType(document.getElementById('about-typetext'), {
     text: [
-      "Motivated Computer Science Engineering student with hands-on experience in web development, cloud infrastructure, robotics, and IoT.",
-      "Currently a Frontend UI/UX Developer Intern at Hexmon Technologies and formerly at Bluestock Fintech.",
-      "Eagerly scaling production workflows, interactive interfaces, and seeking directions to grow into a versatile Cloud Engineer.",
+      'Computer Science Engineering student with hands-on experience in frontend development, cloud computing (AWS), robotics, and IoT.',
+      'Completed internships as an SDE Intern at Bluestock Fintech and a Frontend Developer Intern at Hexmon Technology Pvt. Ltd., building responsive web applications with React, TypeScript, HTML, CSS, and Vite.',
+      'Passionate about scalable, user-centric software and cloud-native solutions.',
     ],
-    typingSpeed: 22,
-    deletingSpeed: 8,
-    pauseDuration: 2600,
-    initialDelay: 300,
-    loop: true,
-    showCursor: true,
-    cursorCharacter: '_',
-    cursorBlinkDuration: 0.6,
+    typingSpeed: 20, deletingSpeed: 8, pauseDuration: 2800, initialDelay: 250,
+    loop: true, showCursor: true, cursorCharacter: '_', cursorBlinkDuration: 0.6,
   });
 
   /* =========================================================
-     LetterGlitch — vanilla JS port of the React Bits component
-     Rendered as a fixed, low-opacity background canvas.
+     LetterGlitch Background
   ========================================================= */
   class LetterGlitch {
     constructor(canvas, {
       glitchColors = ['#3a3520', '#f2c94c', '#4fd1c5'],
-      glitchSpeed = 60,
-      centerVignette = false,
-      outerVignette = true,
+      glitchSpeed = 65,
       smooth = true,
       characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$&*()-_+=/[]{};:<>.,0123456789',
     } = {}) {
@@ -601,11 +732,10 @@
       this.grid = { columns: 0, rows: 0 };
       this.lastGlitchTime = Date.now();
       this.animationFrame = null;
-
       this.ctx = canvas.getContext('2d');
+
       this._resize = this._resize.bind(this);
       this._animate = this._animate.bind(this);
-
       this._resize();
       window.addEventListener('resize', () => {
         clearTimeout(this._resizeTimeout);
@@ -613,78 +743,43 @@
           cancelAnimationFrame(this.animationFrame);
           this._resize();
           this._animate();
-        }, 100);
+        }, 120);
       });
-
       this._animate();
     }
-
-    _getRandomChar() {
-      return this.lettersAndSymbols[Math.floor(Math.random() * this.lettersAndSymbols.length)];
-    }
-
-    _getRandomColor() {
-      return this.glitchColors[Math.floor(Math.random() * this.glitchColors.length)];
-    }
-
+    _getRandomChar() { return this.lettersAndSymbols[Math.floor(Math.random() * this.lettersAndSymbols.length)]; }
+    _getRandomColor() { return this.glitchColors[Math.floor(Math.random() * this.glitchColors.length)]; }
     _hexToRgb(hex) {
-      const shorthand = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
-      hex = hex.replace(shorthand, (m, r, g, b) => r + r + g + g + b + b);
       const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-      return result
-        ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) }
-        : null;
+      return result ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) } : null;
     }
-
     _interpolateColor(start, end, factor) {
-      const r = Math.round(start.r + (end.r - start.r) * factor);
-      const g = Math.round(start.g + (end.g - start.g) * factor);
-      const b = Math.round(start.b + (end.b - start.b) * factor);
-      return `rgb(${r}, ${g}, ${b})`;
+      return `rgb(${Math.round(start.r + (end.r - start.r) * factor)}, ${Math.round(start.g + (end.g - start.g) * factor)}, ${Math.round(start.b + (end.b - start.b) * factor)})`;
     }
-
-    _calculateGrid(width, height) {
-      return {
-        columns: Math.ceil(width / this.charWidth),
-        rows: Math.ceil(height / this.charHeight),
-      };
-    }
-
-    _initLetters(columns, rows) {
-      this.grid = { columns, rows };
-      const total = columns * rows;
-      this.letters = Array.from({ length: total }, () => ({
-        char: this._getRandomChar(),
-        color: this._getRandomColor(),
-        targetColor: this._getRandomColor(),
-        colorProgress: 1,
-      }));
-    }
-
     _resize() {
       const parent = this.canvas.parentElement;
       if (!parent) return;
       const dpr = window.devicePixelRatio || 1;
       const rect = parent.getBoundingClientRect();
-
       this.canvas.width = rect.width * dpr;
       this.canvas.height = rect.height * dpr;
       this.canvas.style.width = `${rect.width}px`;
       this.canvas.style.height = `${rect.height}px`;
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const { columns, rows } = this._calculateGrid(rect.width, rect.height);
-      this._initLetters(columns, rows);
+      const columns = Math.ceil(rect.width / this.charWidth);
+      const rows = Math.ceil(rect.height / this.charHeight);
+      this.grid = { columns, rows };
+      this.letters = Array.from({ length: columns * rows }, () => ({
+        char: this._getRandomChar(), color: this._getRandomColor(), targetColor: this._getRandomColor(), colorProgress: 1,
+      }));
       this._draw();
     }
-
     _draw() {
       if (!this.letters.length) return;
       const rect = this.canvas.getBoundingClientRect();
       this.ctx.clearRect(0, 0, rect.width, rect.height);
       this.ctx.font = `${this.fontSize}px monospace`;
       this.ctx.textBaseline = 'top';
-
       this.letters.forEach((letter, index) => {
         const x = (index % this.grid.columns) * this.charWidth;
         const y = Math.floor(index / this.grid.columns) * this.charHeight;
@@ -692,24 +787,17 @@
         this.ctx.fillText(letter.char, x, y);
       });
     }
-
     _update() {
-      const updateCount = Math.max(1, Math.floor(this.letters.length * 0.05));
+      const updateCount = Math.max(1, Math.floor(this.letters.length * 0.04));
       for (let i = 0; i < updateCount; i++) {
-        const index = Math.floor(Math.random() * this.letters.length);
-        const letter = this.letters[index];
+        const letter = this.letters[Math.floor(Math.random() * this.letters.length)];
         if (!letter) continue;
         letter.char = this._getRandomChar();
         letter.targetColor = this._getRandomColor();
-        if (!this.smooth) {
-          letter.color = letter.targetColor;
-          letter.colorProgress = 1;
-        } else {
-          letter.colorProgress = 0;
-        }
+        letter.colorProgress = this.smooth ? 0 : 1;
+        if (!this.smooth) letter.color = letter.targetColor;
       }
     }
-
     _smoothTransitions() {
       let needsRedraw = false;
       this.letters.forEach((letter) => {
@@ -725,50 +813,28 @@
       });
       if (needsRedraw) this._draw();
     }
-
     _animate() {
       const now = Date.now();
       if (now - this.lastGlitchTime >= this.glitchSpeed) {
-        this._update();
-        this._draw();
-        this.lastGlitchTime = now;
+        this._update(); this._draw(); this.lastGlitchTime = now;
       }
       if (this.smooth) this._smoothTransitions();
       this.animationFrame = requestAnimationFrame(this._animate);
     }
   }
-
-  new LetterGlitch(document.getElementById('glitch-canvas'), {
-    glitchColors: ['#3a3520', '#f2c94c', '#4fd1c5'],
-    glitchSpeed: 60,
-    centerVignette: true,
-    outerVignette: true,
-    smooth: true,
-  });
+  glitchInstance = new LetterGlitch(document.getElementById('glitch-canvas'));
 
   /* =========================================================
-     TargetCursor — vanilla JS port of the React Bits component
-     Locks a bracket cursor onto any ".cursor-target" element.
+     TargetCursor
   ========================================================= */
   class TargetCursor {
     constructor(wrapperEl, {
-      targetSelector = '.cursor-target',
-      spinDuration = 2,
-      hideDefaultCursor = true,
-      hoverDuration = 0.2,
-      parallaxOn = true,
-      cursorColor = null,
-      cursorColorOnTarget = null,
+      targetSelector = '.cursor-target', spinDuration = 2, hideDefaultCursor = true, hoverDuration = 0.2, parallaxOn = true,
     } = {}) {
       const hasTouchScreen = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
       const isSmallScreen = window.innerWidth <= 768;
-      const mobileRegex = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i;
-      const isMobileUA = mobileRegex.test((navigator.userAgent || navigator.vendor || '').toLowerCase());
-      this.isMobile = (hasTouchScreen && isSmallScreen) || isMobileUA;
-      if (this.isMobile) {
-        wrapperEl.style.display = 'none';
-        return;
-      }
+      const isMobileUA = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test((navigator.userAgent || '').toLowerCase());
+      if ((hasTouchScreen && isSmallScreen) || isMobileUA) { wrapperEl.style.display = 'none'; return; }
 
       this.cursor = wrapperEl;
       this.dot = wrapperEl.querySelector('.target-cursor-dot');
@@ -777,11 +843,8 @@
       this.spinDuration = spinDuration;
       this.hoverDuration = hoverDuration;
       this.parallaxOn = parallaxOn;
-      this.cursorColor = cursorColor;
-      this.cursorColorOnTarget = cursorColorOnTarget;
       this.borderWidth = 3;
       this.cornerSize = 12;
-
       this.activeTarget = null;
       this.currentLeaveHandler = null;
       this.resumeTimeout = null;
@@ -790,74 +853,41 @@
       this.tickerFn = this._tick.bind(this);
 
       if (hideDefaultCursor) document.body.style.cursor = 'none';
+      gsap.set(this.cursor, { xPercent: -50, yPercent: -50, x: window.innerWidth / 2, y: window.innerHeight / 2 });
+      this.spinTl = gsap.timeline({ repeat: -1 }).to(this.cursor, { rotation: '+=360', duration: this.spinDuration, ease: 'none' });
 
-      gsap.set(this.cursor, {
-        xPercent: -50, yPercent: -50,
-        x: window.innerWidth / 2, y: window.innerHeight / 2,
-      });
-
-      this._createSpinTimeline();
-
-      window.addEventListener('mousemove', (e) => this._moveCursor(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => gsap.to(this.cursor, { x: e.clientX, y: e.clientY, duration: 0.1, ease: 'power3.out' }));
       window.addEventListener('mouseover', (e) => this._enterHandler(e), { passive: true });
-      window.addEventListener('mousedown', () => {
-        gsap.to(this.dot, { scale: 0.7, duration: 0.3 });
-        gsap.to(this.cursor, { scale: 0.9, duration: 0.2 });
-      });
-      window.addEventListener('mouseup', () => {
-        gsap.to(this.dot, { scale: 1, duration: 0.3 });
-        gsap.to(this.cursor, { scale: 1, duration: 0.2 });
-      });
+      window.addEventListener('mousedown', () => { gsap.to(this.dot, { scale: 0.7, duration: 0.25 }); gsap.to(this.cursor, { scale: 0.9, duration: 0.2 }); });
+      window.addEventListener('mouseup', () => { gsap.to(this.dot, { scale: 1, duration: 0.25 }); gsap.to(this.cursor, { scale: 1, duration: 0.2 }); });
       window.addEventListener('scroll', () => this._scrollHandler(), { passive: true });
     }
-
-    _createSpinTimeline() {
-      if (this.spinTl) this.spinTl.kill();
-      this.spinTl = gsap.timeline({ repeat: -1 })
-        .to(this.cursor, { rotation: '+=360', duration: this.spinDuration, ease: 'none' });
-    }
-
-    _moveCursor(x, y) {
-      gsap.to(this.cursor, { x, y, duration: 0.1, ease: 'power3.out' });
-    }
-
     _scrollHandler() {
       if (!this.activeTarget) return;
-      const mouseX = gsap.getProperty(this.cursor, 'x');
-      const mouseY = gsap.getProperty(this.cursor, 'y');
-      const el = document.elementFromPoint(mouseX, mouseY);
+      const el = document.elementFromPoint(gsap.getProperty(this.cursor, 'x'), gsap.getProperty(this.cursor, 'y'));
       const stillOver = el && (el === this.activeTarget || el.closest(this.targetSelector) === this.activeTarget);
       if (!stillOver && this.currentLeaveHandler) this.currentLeaveHandler();
     }
-
     _tick() {
-      if (!this.targetCornerPositions) return;
-      const strength = this.activeStrength.current;
-      if (strength === 0) return;
-
+      if (!this.targetCornerPositions || this.activeStrength.current === 0) return;
       const cursorX = gsap.getProperty(this.cursor, 'x');
       const cursorY = gsap.getProperty(this.cursor, 'y');
-
+      const strength = this.activeStrength.current;
       Array.from(this.corners).forEach((corner, i) => {
         const currentX = gsap.getProperty(corner, 'x');
         const currentY = gsap.getProperty(corner, 'y');
         const targetX = this.targetCornerPositions[i].x - cursorX;
         const targetY = this.targetCornerPositions[i].y - cursorY;
-        const finalX = currentX + (targetX - currentX) * strength;
-        const finalY = currentY + (targetY - currentY) * strength;
         const duration = strength >= 0.99 ? (this.parallaxOn ? 0.2 : 0) : 0.05;
-        gsap.to(corner, { x: finalX, y: finalY, duration, ease: duration === 0 ? 'none' : 'power1.out', overwrite: 'auto' });
+        gsap.to(corner, { x: currentX + (targetX - currentX) * strength, y: currentY + (targetY - currentY) * strength, duration, ease: duration === 0 ? 'none' : 'power1.out', overwrite: 'auto' });
       });
     }
-
     _cleanupTarget(target) {
       if (this.currentLeaveHandler) target.removeEventListener('mouseleave', this.currentLeaveHandler);
       this.currentLeaveHandler = null;
     }
-
     _enterHandler(e) {
-      let current = e.target;
-      let target = null;
+      let current = e.target, target = null;
       while (current && current !== document.body) {
         if (current.matches && current.matches(this.targetSelector)) { target = current; break; }
         current = current.parentElement;
@@ -869,287 +899,368 @@
       this.activeTarget = target;
       const corners = Array.from(this.corners);
       corners.forEach(c => gsap.killTweensOf(c, 'x,y'));
-
       gsap.killTweensOf(this.cursor, 'rotation');
       this.spinTl?.pause();
       gsap.set(this.cursor, { rotation: 0 });
-
-      if (this.cursorColorOnTarget) {
-        gsap.to(corners, { borderColor: this.cursorColorOnTarget, duration: 0.15, ease: 'power2.out' });
-        gsap.to(this.dot, { backgroundColor: this.cursorColorOnTarget, duration: 0.15, ease: 'power2.out' });
-      }
 
       const rect = target.getBoundingClientRect();
       const { borderWidth, cornerSize } = this;
       const cursorX = gsap.getProperty(this.cursor, 'x');
       const cursorY = gsap.getProperty(this.cursor, 'y');
-
       this.targetCornerPositions = [
         { x: rect.left - borderWidth, y: rect.top - borderWidth },
         { x: rect.right + borderWidth - cornerSize, y: rect.top - borderWidth },
         { x: rect.right + borderWidth - cornerSize, y: rect.bottom + borderWidth - cornerSize },
         { x: rect.left - borderWidth, y: rect.bottom + borderWidth - cornerSize },
       ];
-
       gsap.ticker.add(this.tickerFn);
       gsap.to(this.activeStrength, { current: 1, duration: this.hoverDuration, ease: 'power2.out' });
-
-      corners.forEach((corner, i) => {
-        gsap.to(corner, {
-          x: this.targetCornerPositions[i].x - cursorX,
-          y: this.targetCornerPositions[i].y - cursorY,
-          duration: 0.2, ease: 'power2.out',
-        });
-      });
+      corners.forEach((corner, i) => gsap.to(corner, { x: this.targetCornerPositions[i].x - cursorX, y: this.targetCornerPositions[i].y - cursorY, duration: 0.2, ease: 'power2.out' }));
 
       const leaveHandler = () => {
         gsap.ticker.remove(this.tickerFn);
         this.targetCornerPositions = null;
         gsap.set(this.activeStrength, { current: 0, overwrite: true });
         this.activeTarget = null;
-
-        if (this.cursorColorOnTarget) {
-          gsap.to(Array.from(this.corners), { borderColor: this.cursorColor || '#fff', duration: 0.15, ease: 'power2.out' });
-          gsap.to(this.dot, { backgroundColor: this.cursorColor || '#fff', duration: 0.15, ease: 'power2.out' });
-        }
-
         const cs = Array.from(this.corners);
         gsap.killTweensOf(cs, 'x,y');
-        const { cornerSize } = this;
         const positions = [
           { x: -cornerSize * 1.5, y: -cornerSize * 1.5 },
           { x: cornerSize * 0.5, y: -cornerSize * 1.5 },
           { x: cornerSize * 0.5, y: cornerSize * 0.5 },
           { x: -cornerSize * 1.5, y: cornerSize * 0.5 },
         ];
-        const tl = gsap.timeline();
-        cs.forEach((corner, index) => {
-          tl.to(corner, { x: positions[index].x, y: positions[index].y, duration: 0.3, ease: 'power3.out' }, 0);
-        });
-
+        cs.forEach((corner, idx) => gsap.to(corner, { x: positions[idx].x, y: positions[idx].y, duration: 0.3, ease: 'power3.out' }));
         this.resumeTimeout = setTimeout(() => {
-          if (!this.activeTarget && this.spinTl) {
-            const currentRotation = gsap.getProperty(this.cursor, 'rotation');
-            const normalizedRotation = currentRotation % 360;
+          if (!this.activeTarget) {
             this.spinTl.kill();
             this.spinTl = gsap.timeline({ repeat: -1 }).to(this.cursor, { rotation: '+=360', duration: this.spinDuration, ease: 'none' });
-            gsap.to(this.cursor, {
-              rotation: normalizedRotation + 360,
-              duration: this.spinDuration * (1 - normalizedRotation / 360),
-              ease: 'none',
-              onComplete: () => this.spinTl?.restart(),
-            });
           }
           this.resumeTimeout = null;
         }, 50);
-
         this._cleanupTarget(target);
       };
-
       this.currentLeaveHandler = leaveHandler;
       target.addEventListener('mouseleave', leaveHandler);
     }
   }
-
-  new TargetCursor(document.getElementById('target-cursor'), {
-    targetSelector: '.cursor-target',
-    spinDuration: 2,
-    hideDefaultCursor: true,
-    hoverDuration: 0.2,
-    parallaxOn: true,
-    cursorColorOnTarget: null,
-  });
+  new TargetCursor(document.getElementById('target-cursor'));
 
   function appendTiltLogic(element) {
     element.addEventListener('mousemove', (e) => {
       const rect = element.getBoundingClientRect();
       const coordX = e.clientX - rect.left - rect.width / 2;
       const coordY = e.clientY - rect.top - rect.height / 2;
-      const rotationDegreeX = (coordY / (rect.height / 2)) * -6;
-      const rotationDegreeY = (coordX / (rect.width / 2)) * 6;
-      element.style.transform = `rotateX(${rotationDegreeX}deg) rotateY(${rotationDegreeY}deg) translateY(-4px)`;
+      element.style.transform = `rotateX(${(coordY / (rect.height / 2)) * -5}deg) rotateY(${(coordX / (rect.width / 2)) * 5}deg) translateY(-4px)`;
     });
-
     element.addEventListener('mouseleave', () => {
       element.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
     });
   }
 
+  /* =========================================================
+     RESUME DATA (Strictly synced with the latest resume)
+  ========================================================= */
   const EXPERIENCE = [
-    { role:"Frontend UI/UX Developer Intern", company:"Hexmon Technologies", location:"Remote", period:"Jun 2026 – Present",
-      points:["Improved UI/UX across 8+ major enterprise product workflows.","Developed responsive dashboards and reusable component infrastructure using modular layout systems.","Built a custom card-based visual process queue interface minimizing client view-latency.","Optimized core user journey metrics across system Docs Hubs and analytical engines."] },
-    { role:"Software Development Engineer (SDE) Intern", company:"Bluestock Fintech", location:"Remote", period:"Mar 2026 — Apr 2026",
-      points:["Contributed to UI/UX validation flows across cross-platform mobile apps.","Built gamified systems including custom logic pipelines tracking client consistency charts.","Shipped custom web modules leveraging client-side caching solutions to maximize data processing speeds."] },
+    {
+      role: 'Frontend Developer Intern',
+      company: 'Hexmon Technology Pvt. Ltd.',
+      location: 'Remote',
+      period: 'Jul 2026 – Oct 2026',
+      stack: ['React.js', 'TypeScript', 'HTML/CSS', 'Vite', 'Git/GitHub'],
+      points: [
+        'Developed and enhanced responsive web interfaces using React.js, TypeScript, HTML, CSS, and Vite.',
+        'Built and improved modules including Dashboard, Resources, Tasks, Daily Updates, AI Coach, QA Center, Mentor Dashboard, and Docs Hub.',
+        'Implemented reusable UI components and consistent styling; collaborated via Git/GitHub on feature implementation, bug fixes, and testing.',
+      ],
+    },
+    {
+      role: 'Software Development Engineer (SDE) Intern',
+      company: 'Bluestock Fintech',
+      location: 'Remote',
+      period: 'Mar 2026 – Apr 2026',
+      stack: ['React.js', 'IndexedDB', 'UI/UX', 'Offline-First'],
+      points: [
+        'Contributed to UI/UX and product design workflows for web and mobile-based applications.',
+        'Built gamified engagement systems including daily puzzles, streak tracking, and GitHub-style activity heatmaps.',
+        'Designed responsive, mobile-first interfaces using React.js and IndexedDB; contributed to a capstone on scalable, offline-first client-side architecture.',
+      ],
+    },
+  ];
+
+  const HEXMON_MODULES = [
+    { name: 'Dashboard', focus: 'Core Telemetry & Overview', desc: 'Responsive landing hub unifying live progress indicators, quick navigation, and modular status cards built in React + TypeScript.' },
+    { name: 'Resources', focus: 'Curated Learning & Asset Library', desc: 'Filterable resource directory with reusable card components and consistent design tokens across breakpoints.' },
+    { name: 'Tasks', focus: 'Workflow & Milestone Tracking', desc: 'Interactive task state flows with clean component separation and predictable TypeScript interfaces.' },
+    { name: 'Daily Updates', focus: 'Standup & Activity Logging', desc: 'Structured daily check-in UI engineered for rapid submission, visual clarity, and mobile responsiveness.' },
+    { name: 'AI Coach', focus: 'Guided Interactive Assistance', desc: 'Conversational coaching interface balancing clean prompt ergonomics with responsive layout behavior.' },
+    { name: 'QA Center', focus: 'Verification & Review Hub', desc: 'Structured question/audit views with reusable status badges and streamlined Git/GitHub iteration.' },
+    { name: 'Mentor Dashboard', focus: 'Cohort & Mentee Oversight', desc: 'Multi-panel mentor workspace designed for quick status scanning and low-friction feedback loops.' },
+    { name: 'Docs Hub', focus: 'Technical Knowledge Base', desc: 'Consistent documentation hub styling with modular typography and accessible navigation patterns.' },
   ];
 
   const PROJECTS = [
-    { year:"2025", category:"ml", title:"Cancer Prediction Model", stack:["Python","Pandas","Scikit-learn"], description:"ML classification model that predicts cancer diagnosis from medical datasets. Handled preprocessing, feature selection, and accuracy evaluation across classification metrics." },
-    { year:"2026", category:"robotics", title:"Robotic Arm using ESP32", stack:["ESP32","Servo Motors","C++"], description:"4-joint robotic arm controlling base, shoulder, elbow, and gripper. Strengthened embedded systems, real-time control, and automation fundamentals." },
-    { year:"2025", category:"robotics", title:"Quadruped Spider Robot", stack:["ESP32-CAM","HTML/CSS","IoT"], description:"4-legged spider robot with a live HTML/CSS web control interface and servo-based gait programming streamed from an ESP32-CAM." },
-    { year:"2025", category:"cloud", title:"Agrica — E-Commerce for Farmers", stack:["AWS Lightsail","PrestaShop","Razorpay"], description:"Full-featured agriculture e-commerce platform deployed on AWS Lightsail using PrestaShop, with Razorpay integration for secure payments." },
+    {
+      id: 'omnidrive-ai',
+      year: '2026',
+      category: 'cloud',
+      subtitle: 'Cloud Computing · Featured Architecture',
+      title: 'OmniDrive AI — Cloud Computing',
+      stack: ['AWS', 'Terraform', 'Amazon S3', 'AWS CloudWatch', 'Vercel', 'AI Integration'],
+      description: 'Designed a scalable AI-powered cloud storage platform on AWS, with an architecture showcasing 24 AWS services and alignment with the AWS Well-Architected Framework.',
+      highlights: [
+        'Architected around 24 AWS services aligned with the AWS Well-Architected Framework.',
+        'Implemented secure file uploads using S3 pre-signed URLs, with separate quarantine and processed storage workflows.',
+        'Integrated multimodal AI capabilities and HTTP Live Streaming (HLS) for intelligent file processing and media delivery.',
+        'Used Terraform for Infrastructure as Code (IaC) and AWS CloudWatch for infrastructure monitoring.',
+      ],
+    },
+    {
+      id: 'agrica',
+      year: '2025',
+      category: 'cloud',
+      subtitle: 'AWS Deployment',
+      title: 'Agrica — AWS Deployment',
+      stack: ['AWS Lightsail', 'PrestaShop', 'Razorpay API'],
+      description: 'Developed and deployed a full-featured agriculture e-commerce platform for farmers on AWS Lightsail using PrestaShop, with Razorpay API integration.',
+      highlights: [
+        'Provisioned and deployed production e-commerce storefront on AWS Lightsail using PrestaShop.',
+        'Integrated Razorpay API for secure payment processing and user authentication workflows.',
+      ],
+    },
+    {
+      id: 'cancer-ml',
+      year: '2025',
+      category: 'ml',
+      subtitle: 'Machine Learning',
+      title: 'Cancer Prediction Model — Machine Learning',
+      stack: ['Python', 'Pandas', 'Scikit-learn'],
+      description: 'Built an ML model to predict cancer diagnosis from medical datasets using classification algorithms, handling preprocessing, feature selection, and evaluation.',
+      highlights: [
+        'Handled medical dataset preprocessing and feature selection using Pandas.',
+        'Trained classification algorithms in Scikit-learn and evaluated performance using classification metrics.',
+      ],
+    },
+    {
+      id: 'robotic-arm',
+      year: '2026',
+      category: 'robotics',
+      subtitle: 'Embedded Systems',
+      title: 'Robotic Arm — Embedded Systems',
+      stack: ['ESP32', 'Servo Motors', 'C++'],
+      description: 'Developed a robotic arm controlling base, shoulder, elbow, and gripper joints using ESP32 and servo motors, strengthening real-time embedded control.',
+      highlights: [
+        'Coordinated 4-joint control (base, shoulder, elbow, gripper) using ESP32 and servo motors.',
+        'Strengthened skills in embedded systems, real-time control, and automation in C++.',
+      ],
+    },
+    {
+      id: 'spider-bot',
+      year: '2025',
+      category: 'robotics',
+      subtitle: 'IoT',
+      title: 'Quadruped Spider Robot — IoT',
+      stack: ['ESP32-CAM', 'HTML/CSS', 'IoT'],
+      description: 'Built a 4-legged spider robot with a live HTML/CSS web control interface and servo-based gait programming.',
+      highlights: [
+        'Hosted live HTML/CSS web control interface directly on ESP32-CAM.',
+        'Programmed servo-based quadruped gait sequences for multi-leg locomotion.',
+      ],
+    },
   ];
 
   const SKILLS = [
-    { icon:"i-code",  title:"Programming",      items:["Python","C++","Java (Basic)","C"] },
-    { icon:"i-globe", title:"Web Development",  items:["React.js","TypeScript","HTML / CSS","JavaScript","UI Design"] },
-    { icon:"i-spark", title:"UI/UX & Product",  items:["Gamification Design","Engagement Systems","Client-Side Architecture"] },
-    { icon:"i-cloud", title:"Cloud & Tools",    items:["AWS Lightsail","AWS EC2","AWS S3","VPC & Infrastructure"] },
-    { icon:"i-cpu",   title:"Robotics & IoT",   items:["ESP32 Microcontrollers","ESP32-CAM","Servo Controls","Arduino IDE"] },
-    { icon:"i-db",    title:"Networking & DB",  items:["MySQL Engine","Networking Basics"] },
+    { icon: 'i-code',   title: 'Programming',             items: ['Python (Intermediate)', 'Java (Basic)', 'C (Basic)'] },
+    { icon: 'i-globe',  title: 'Web Development',         items: ['React.js', 'TypeScript', 'HTML & CSS', 'Vite'] },
+    { icon: 'i-spark',  title: 'UI/UX & Product',         items: ['Gamification Design', 'Engagement Systems', 'Client-Side Architecture'] },
+    { icon: 'i-cloud',  title: 'Cloud & Tools',           items: ['AWS (Lightsail, S3, CloudWatch)', 'Terraform (IaC)', 'Vercel', 'Git/GitHub'] },
+    { icon: 'i-cpu',    title: 'Robotics & IoT',          items: ['ESP32', 'ESP32-CAM', 'Servo Motors', 'Gait Programming'] },
+    { icon: 'i-db',     title: 'Networking & Databases',  items: ['Networking Basics', 'MySQL'] },
   ];
 
   const EDUCATION = [
-    { school:"Centurion University of Technology & Management", degree:"B.Tech — Computer Science Engineering", period:"2024 — 2028", detail:"GPA: 7.90" },
-    { school:"Kendriya Vidyalaya, Khurda Road", degree:"Schooling", period:"2012 — 2024", detail:"" },
+    { school: 'Centurion University of Technology & Management', degree: 'B.Tech, Computer Science Engineering', period: '2024 — 2028', detail: 'GPA: 7.9' },
+    { school: 'Kendriya Vidyalaya, Khurda Road', degree: 'Schooling', period: '2012 — 2024', detail: '' },
   ];
 
   const CERTS = [
-    { title:"Amazon DynamoDB Service Primer", org:"AWS Training | May 2026" },
-    { title:"SaaS Access Control via Amazon Permissions", org:"AWS Training | May 2026" },
-    { title:"Python Programming Certification", org:"Northopio Computer Classes" },
-    { title:"Cloud Computing Fundamentals", org:"IBM SkillsBuild" },
+    { title: 'Agentic AI Certified Foundations Associate', issuer: 'Oracle', meta: 'Oracle · Sep 2026 – Sep 2028 (ID: 103519916AAI26OFA)' },
+    { title: 'Claude with Amazon Bedrock', issuer: 'Anthropic', meta: 'Anthropic' },
+    { title: 'Claude with Google Vertex AI', issuer: 'Anthropic', meta: 'Anthropic' },
+    { title: 'Claude 101', issuer: 'Anthropic', meta: 'Anthropic' },
+    { title: 'AWS Cloud Practitioner Essentials', issuer: 'AWS', meta: 'AWS Training & Certification' },
+    { title: 'Amazon DynamoDB Service Primer', issuer: 'AWS', meta: 'AWS Training · May 2026' },
+    { title: 'SaaS Access Control via Amazon Permissions', issuer: 'AWS', meta: 'AWS Training · May 2026' },
+    { title: 'Use Generative AI for Software Development', issuer: 'IBM', meta: 'IBM SkillsBuild' },
+    { title: 'Cloud Computing Fundamentals', issuer: 'IBM', meta: 'IBM SkillsBuild' },
+    { title: 'Python Programming Certification', issuer: 'Northopio', meta: 'Northopio Computer Classes' },
   ];
 
-  const esc = s => s.replace(/[&<>"']/g, c=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* =========================================================
+     Render Experience + Hexmon Module Explorer
+  ========================================================= */
+  document.getElementById('exp-list').innerHTML = EXPERIENCE.map(e => `
+    <article class="cursor-target grid gap-6 rounded-xl border p-6 sm:p-8 md:grid-cols-[220px_1fr] transition-colors hover:bg-neutral-900/20" style="border-color:var(--border);background:color-mix(in oklch, var(--card) 50%, transparent)">
+      <div class="flex flex-col gap-1.5">
+        <span class="inline-flex w-fit items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-[11px]" style="background:color-mix(in oklch, var(--primary) 12%, transparent); color:var(--primary)">
+          <svg class="icon"><use href="#i-brief"/></svg> Internship
+        </span>
+        <p class="mt-2 font-mono text-xs" style="color:var(--foreground)">${esc(e.period)}</p>
+        <p class="font-mono text-xs" style="color:var(--muted-foreground)">${esc(e.location)}</p>
+        <div class="mt-3 flex flex-wrap gap-1">
+          ${e.stack.map(t => `<span class="rounded border px-1.5 py-0.5 font-mono text-[10px]" style="border-color:var(--border); color:var(--muted-foreground)">${esc(t)}</span>`).join('')}
+        </div>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold">${esc(e.role)}</h3>
+        <p class="font-medium" style="color:var(--primary)">${esc(e.company)}</p>
+        <ul class="mt-4 space-y-2.5" style="color:var(--muted-foreground)">
+          ${e.points.map(p => `<li class="flex gap-3 text-sm leading-relaxed"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style="background:var(--primary)"></span><span>${esc(p)}</span></li>`).join('')}
+        </ul>
+      </div>
+    </article>`).join('');
+
+  let activeHexmonModule = 0;
+  function renderHexmonModules() {
+    const pillsEl = document.getElementById('hexmon-module-pills');
+    const detailEl = document.getElementById('hexmon-module-detail');
+    pillsEl.innerHTML = HEXMON_MODULES.map((m, idx) => {
+      const isActive = idx === activeHexmonModule;
+      return `<button onclick="selectHexmonModule(${idx})" class="px-3 py-1.5 rounded-md font-mono text-xs border transition-all ${isActive ? 'font-semibold shadow-sm' : 'hover:border-[color:var(--primary)]'}" style="border-color:${isActive ? 'var(--primary)' : 'var(--border)'}; background:${isActive ? 'color-mix(in oklch, var(--primary) 16%, transparent)' : 'color-mix(in oklch, var(--background) 60%, transparent)'}; color:${isActive ? 'var(--primary)' : 'var(--muted-foreground)'}">${esc(m.name)}</button>`;
+    }).join('');
+    const current = HEXMON_MODULES[activeHexmonModule];
+    detailEl.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <svg class="icon text-[color:var(--primary)]"><use href="#i-layers"/></svg>
+          <span class="font-semibold text-base">${esc(current.name)}</span>
+          <span class="font-mono text-xs px-2 py-0.5 rounded" style="background:color-mix(in oklch, var(--primary) 12%, transparent); color:var(--primary)">${esc(current.focus)}</span>
+        </div>
+        <span class="font-mono text-[11px]" style="color:var(--muted-foreground)">Module ${activeHexmonModule + 1} of ${HEXMON_MODULES.length}</span>
+      </div>
+      <p class="mt-2.5 text-sm leading-relaxed" style="color:var(--muted-foreground)">${esc(current.desc)}</p>
+    `;
+  }
+  function selectHexmonModule(idx) {
+    activeHexmonModule = idx;
+    renderHexmonModules();
+  }
+  renderHexmonModules();
+
+  /* =========================================================
+     Render Projects + Architecture Blueprint Modal
+  ========================================================= */
   function renderProjects(targetCategory = 'all') {
     const listContainer = document.getElementById('proj-list');
     const filtered = targetCategory === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === targetCategory);
-
-    listContainer.innerHTML = filtered.map(p => `
-      <article class="tilt-card cursor-target group relative flex flex-col gap-4 rounded-xl border p-6 hover:border-[color:var(--primary)] hover:shadow-cardGlow" style="border-color:var(--border);background:color-mix(in oklch, var(--card) 50%, transparent)">
+    listContainer.innerHTML = filtered.map((p, idx) => {
+      const spanTwo = targetCategory === 'all' && idx === 0 ? 'md:col-span-2' : '';
+      return `
+      <article class="tilt-card cursor-target group relative flex flex-col gap-4 rounded-xl border p-6 ${spanTwo} hover:border-[color:var(--primary)] hover:shadow-cardGlow" style="border-color:var(--border);background:color-mix(in oklch, var(--card) 55%, transparent)">
         <div class="flex items-center justify-between">
-          <span class="font-mono text-xs opacity-60">${esc(p.year)}</span>
-          <svg class="icon text-neutral-500 group-hover:text-[color:var(--primary)] transition-colors"><use href="#i-arrow"/></svg>
+          <span class="font-mono text-xs px-2 py-0.5 rounded border" style="border-color:var(--border); color:var(--muted-foreground)">${esc(p.year)} · ${esc(p.subtitle)}</span>
+          <button onclick="openProjectModal('${esc(p.id)}')" class="inline-flex items-center gap-1 font-mono text-xs text-[color:var(--primary)] hover:underline">
+            Architecture &amp; Details <svg class="icon"><use href="#i-arrow"/></svg>
+          </button>
         </div>
         <h3 class="text-xl font-semibold leading-tight group-hover:text-[color:var(--primary)] transition-colors">${esc(p.title)}</h3>
         <p class="text-sm leading-relaxed" style="color:var(--muted-foreground)">${esc(p.description)}</p>
         <div class="mt-auto flex flex-wrap gap-1.5 pt-2">
-          ${p.stack.map(s=>`<span class="rounded-md border px-2 py-0.5 font-mono text-[11px] border-neutral-800 bg-neutral-900/60 text-neutral-400">${esc(s)}</span>`).join("")}
+          ${p.stack.map(s => `<span class="rounded-md border px-2 py-0.5 font-mono text-[11px] border-neutral-800 bg-neutral-900/60 text-neutral-300">${esc(s)}</span>`).join('')}
         </div>
-      </article>`).join("");
-
+      </article>`;
+    }).join('');
     document.querySelectorAll('.tilt-card').forEach(card => appendTiltLogic(card));
   }
 
+  function openProjectModal(projectId) {
+    const p = PROJECTS.find(item => item.id === projectId);
+    if (!p) return;
+    const modal = document.getElementById('project-modal');
+    const body = document.getElementById('project-modal-body');
+    body.innerHTML = `
+      <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--primary)">${esc(p.year)} · ${esc(p.subtitle)}</span>
+      <h3 class="mt-2 text-2xl font-bold">${esc(p.title)}</h3>
+      <p class="mt-3 text-sm leading-relaxed" style="color:var(--muted-foreground)">${esc(p.description)}</p>
+      <div class="mt-5">
+        <p class="font-mono text-xs uppercase tracking-wider mb-2" style="color:var(--primary)">Key Engineering Highlights</p>
+        <ul class="space-y-2">
+          ${p.highlights.map(h => `<li class="flex gap-2.5 text-sm" style="color:var(--foreground)"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style="background:var(--primary)"></span><span>${esc(h)}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-2">
+        ${p.stack.map(s => `<span class="rounded-md border px-2.5 py-1 font-mono text-xs" style="border-color:var(--border); color:var(--primary)">${esc(s)}</span>`).join('')}
+      </div>
+    `;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+  function closeProjectModal() {
+    const modal = document.getElementById('project-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+  document.getElementById('project-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'project-modal') closeProjectModal();
+  });
+
   function filterProjects(category) {
-    const buttons = document.querySelectorAll('#filter-controls button');
-    buttons.forEach(btn => {
+    document.querySelectorAll('#filter-controls button').forEach(btn => {
       btn.classList.remove('bg-neutral-800', 'border-neutral-700', 'text-white');
       btn.classList.add('border-neutral-800', 'text-neutral-400');
     });
-
     const targetBtn = document.getElementById(`btn-filter-${category}`);
     if (targetBtn) {
       targetBtn.classList.add('bg-neutral-800', 'border-neutral-700', 'text-white');
+      targetBtn.classList.remove('text-neutral-400');
     }
     renderProjects(category);
   }
+  renderProjects('all');
 
-  const categorySequence = ['all', 'cloud', 'robotics', 'ml'];
-  let currentSequenceIdx = 0;
-
-  window.addEventListener('keydown', (e) => {
-    if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') {
-      return;
-    }
-
-    const keyTriggered = e.key.toLowerCase();
-
-    if (keyTriggered === 't') {
-      e.preventDefault();
-      const sectionNode = document.getElementById('terminal-section');
-      const inputNode = document.getElementById('terminal-input');
-      if (sectionNode && inputNode) {
-        sectionNode.scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => inputNode.focus(), 400);
-      }
-    } else if (keyTriggered === 'p') {
-      e.preventDefault();
-      currentSequenceIdx = (currentSequenceIdx + 1) % categorySequence.length;
-      const TargetCategoryString = categorySequence[currentSequenceIdx];
-      filterProjects(TargetCategoryString);
-
-      const projectTitleSection = document.getElementById('projects');
-      if (projectTitleSection) {
-        projectTitleSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  });
-
-  const termInput = document.getElementById('terminal-input');
-  const termBody = document.getElementById('terminal-body');
-
-  termInput.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') {
-      const inputVal = this.value.trim().toLowerCase();
-      this.value = '';
-
-      const echoLine = document.createElement('div');
-      echoLine.className = 'text-white mt-2';
-      echoLine.innerHTML = `<span class="text-cyan-400">k-rajesh.dev $</span> ${esc(inputVal)}`;
-      termBody.appendChild(echoLine);
-
-      const responseLine = document.createElement('div');
-      responseLine.className = 'pl-2 text-neutral-300';
-
-      switch(inputVal) {
-        case 'help':
-          responseLine.innerHTML = `Available sub-system commands:<br/>
-            <span class="text-amber-400 font-bold">about</span>    - Executive overview background metrics.<br/>
-            <span class="text-amber-400 font-bold">skills</span>   - List active compiler/runtime stack tooling definitions.<br/>
-            <span class="text-amber-400 font-bold">clear</span>    - Wipe active terminal display window buffer.`;
-          break;
-        case 'about':
-          responseLine.textContent = "K. Rajesh — CSE Undergrad & Cloud Learner. Specializes in balancing frontend systems with practical edge hardware controls (ESP32 frameworks). Currently executing web architecture optimization paths.";
-          break;
-        case 'skills':
-          responseLine.textContent = "Languages: Python, C++, HTML/CSS, React.js, TypeScript. Cloud Foundations: Amazon Web Services (Lightsail, S3, EC2). Infrastructure: Embedded gait control processing, state machine matrices.";
-          break;
-        case 'clear':
-          termBody.innerHTML = '';
-          return;
-        default:
-          responseLine.className = 'pl-2 text-red-400';
-          responseLine.textContent = `Error: unknown system instruction "${inputVal}". Type "help" for baseline mappings.`;
-      }
-
-      termBody.appendChild(responseLine);
-      termBody.scrollTop = termBody.scrollHeight;
-    }
-  });
-
-  document.getElementById('exp-list').innerHTML = EXPERIENCE.map(e => `
-    <article class="cursor-target grid gap-6 rounded-xl border p-6 sm:p-8 md:grid-cols-[200px_1fr] transition-colors hover:bg-neutral-900/20" style="border-color:var(--border);background:color-mix(in oklch, var(--card) 50%, transparent)">
-      <div class="flex flex-col gap-1">
-        <span class="inline-flex w-fit items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-[11px]" style="background:color-mix(in oklch, var(--primary) 10%, transparent); color:var(--primary)">
-          <svg class="icon"><use href="#i-brief"/></svg> Internship
-        </span>
-        <p class="mt-2 font-mono text-xs" style="color:var(--muted-foreground)">${esc(e.period)}</p>
-        <p class="font-mono text-xs" style="color:var(--muted-foreground)">${esc(e.location)}</p>
-      </div>
-      <div>
-        <h3 class="text-xl font-semibold">${esc(e.role)}</h3>
-        <p style="color:var(--primary)">${esc(e.company)}</p>
-        <ul class="mt-4 space-y-2" style="color:var(--muted-foreground)">
-          ${e.points.map(p=>`<li class="flex gap-3 text-sm leading-relaxed"><span class="mt-2 h-1 w-1 shrink-0 rounded-full" style="background:var(--primary)"></span><span>${esc(p)}</span></li>`).join("")}
-        </ul>
-      </div>
-    </article>`).join("");
-
+  /* =========================================================
+     Skills, Filterable Certifications & Education
+  ========================================================= */
   document.getElementById('skills-list').innerHTML = SKILLS.map(s => `
-    <div class="cursor-target rounded-xl border p-6 transition-all duration-300 hover:border-neutral-500 bg-neutral-900/30" style="border-color:var(--border)">
-      <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg" style="background:color-mix(in oklch, var(--primary) 10%, transparent); color:var(--primary)">
+    <div class="cursor-target rounded-xl border p-6 transition-all duration-300 hover:border-[color:var(--primary)]/70 bg-neutral-900/30" style="border-color:var(--border)">
+      <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg" style="background:color-mix(in oklch, var(--primary) 12%, transparent); color:var(--primary)">
         <svg class="icon" style="font-size:1.25rem"><use href="#${s.icon}"/></svg>
       </div>
       <h3 class="font-semibold text-white">${esc(s.title)}</h3>
       <ul class="mt-3 flex flex-wrap gap-1.5">
-        ${s.items.map(i=>`<li class="rounded-md px-2 py-0.5 font-mono text-[11px] bg-neutral-900 text-neutral-400 border border-neutral-800">${esc(i)}</li>`).join("")}
+        ${s.items.map(i => `<li class="rounded-md px-2 py-0.5 font-mono text-[11px] bg-neutral-900 text-neutral-300 border border-neutral-800">${esc(i)}</li>`).join('')}
       </ul>
-    </div>`).join("");
+    </div>`).join('');
 
-  document.getElementById('certs-list').innerHTML = CERTS.map(c => `
-    <li class="text-sm"><span style="color:var(--foreground)">${esc(c.title)}</span> <span style="color:var(--muted-foreground)">— ${esc(c.org)}</span></li>`).join("");
+  function renderCerts(issuer = 'all') {
+    const filtered = issuer === 'all' ? CERTS : CERTS.filter(c => c.issuer === issuer);
+    document.getElementById('certs-list').innerHTML = filtered.map(c => `
+      <div class="cursor-target flex items-start gap-3 rounded-xl border p-4 transition-colors hover:border-[color:var(--primary)]/60" style="border-color:var(--border); background:color-mix(in oklch, var(--card) 50%, transparent)">
+        <div class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md" style="background:color-mix(in oklch, var(--primary) 12%, transparent); color:var(--primary)">
+          <svg class="icon"><use href="#i-award"/></svg>
+        </div>
+        <div>
+          <p class="text-sm font-semibold" style="color:var(--foreground)">${esc(c.title)}</p>
+          <p class="mt-0.5 font-mono text-xs" style="color:var(--muted-foreground)">${esc(c.meta)}</p>
+        </div>
+      </div>`).join('');
+  }
+
+  function filterCerts(issuer) {
+    document.querySelectorAll('#cert-filter-controls button').forEach(btn => {
+      btn.classList.remove('bg-neutral-800', 'border-neutral-700', 'text-white');
+      btn.classList.add('border-neutral-800', 'text-neutral-400');
+    });
+    const active = document.getElementById(`cert-btn-${issuer}`);
+    if (active) {
+      active.classList.add('bg-neutral-800', 'border-neutral-700', 'text-white');
+      active.classList.remove('text-neutral-400');
+    }
+    renderCerts(issuer);
+  }
+  renderCerts('all');
 
   document.getElementById('edu-list').innerHTML = EDUCATION.map(e => `
     <div class="cursor-target flex flex-col gap-2 rounded-xl border p-6 sm:flex-row sm:items-center sm:justify-between transition-colors hover:bg-neutral-900/20" style="border-color:var(--border);background:color-mix(in oklch, var(--card) 50%, transparent)">
@@ -1162,12 +1273,243 @@
       </div>
       <div class="ml-9 flex flex-col text-right sm:ml-0">
         <span class="font-mono text-xs" style="color:var(--muted-foreground)">${esc(e.period)}</span>
-        ${e.detail ? `<span class="text-sm" style="color:var(--primary)">${esc(e.detail)}</span>` : ""}
+        ${e.detail ? `<span class="text-sm font-semibold" style="color:var(--primary)">${esc(e.detail)}</span>` : ''}
       </div>
-    </div>`).join("");
+    </div>`).join('');
 
-  renderProjects('all');
+  /* =========================================================
+     Developer Terminal (History + Autocomplete)
+  ========================================================= */
+  const termInput = document.getElementById('terminal-input');
+  const termBody = document.getElementById('terminal-body');
+  const termCommands = ['help', 'whoami', 'about', 'experience', 'projects', 'skills', 'certs', 'education', 'contact', 'resume', 'theme', 'clear'];
+  const cmdHistory = [];
+  let historyPtr = -1;
+
+  function runTerminalCmd(raw) {
+    const inputVal = raw.trim().toLowerCase();
+    if (!inputVal) return;
+    cmdHistory.unshift(inputVal);
+    historyPtr = -1;
+
+    const echoLine = document.createElement('div');
+    echoLine.className = 'text-white mt-2';
+    echoLine.innerHTML = `<span class="text-cyan-400">k-rajesh.dev $</span> ${esc(inputVal)}`;
+    termBody.appendChild(echoLine);
+
+    const responseLine = document.createElement('div');
+    responseLine.className = 'pl-2 text-neutral-300 leading-relaxed';
+
+    const parts = inputVal.split(/\s+/);
+    const cmd = parts[0];
+    const arg = parts[1];
+
+    switch (cmd) {
+      case 'help':
+        responseLine.innerHTML = `Available commands:<br/>
+          <span class="text-amber-400 font-bold">whoami</span>      - Identity &amp; links<br/>
+          <span class="text-amber-400 font-bold">about</span>       - Full resume profile summary<br/>
+          <span class="text-amber-400 font-bold">experience</span>  - Hexmon Technology &amp; Bluestock Fintech internships<br/>
+          <span class="text-amber-400 font-bold">projects</span>    - OmniDrive AI, Agrica, Cancer ML, ESP32 Arm &amp; Spider Bot<br/>
+          <span class="text-amber-400 font-bold">skills</span>      - Web, Cloud/IaC (AWS, Terraform, Vercel) &amp; Robotics stack<br/>
+          <span class="text-amber-400 font-bold">certs</span>       - All 10 Oracle, Anthropic, AWS, IBM &amp; Northopio certs<br/>
+          <span class="text-amber-400 font-bold">education</span>   - B.Tech CSE (GPA 7.9) &amp; KV Khurda Road<br/>
+          <span class="text-amber-400 font-bold">contact</span>     - Email, phone &amp; social handles<br/>
+          <span class="text-amber-400 font-bold">resume</span>      - Open K_Rajesh_Resume.pdf in a new tab<br/>
+          <span class="text-amber-400 font-bold">theme</span>       - theme &lt;gold|cyan|purple&gt;<br/>
+          <span class="text-amber-400 font-bold">clear</span>       - Wipe terminal buffer`;
+        break;
+      case 'whoami':
+        responseLine.textContent = 'K. Rajesh | CSE Undergrad & Frontend / Cloud Builder | Khurda, Odisha, India | github.com/Rajesh-kumar2';
+        break;
+      case 'about':
+        responseLine.textContent = 'Computer Science Engineering student at Centurion University with hands-on experience in React, TypeScript, Vite, AWS (S3, Lightsail, CloudWatch), Terraform (IaC), robotics, and IoT.';
+        break;
+      case 'experience':
+        responseLine.innerHTML = EXPERIENCE.map(e => `• <span class="text-amber-400">${esc(e.role)}</span> @ ${esc(e.company)} (${esc(e.period)})`).join('<br/>');
+        break;
+      case 'projects':
+        responseLine.innerHTML = PROJECTS.map(p => `• [${esc(p.year)}] <span class="text-amber-400">${esc(p.title)}</span> — ${esc(p.stack.join(', '))}`).join('<br/>');
+        break;
+      case 'skills':
+        responseLine.innerHTML = SKILLS.map(s => `<span class="text-cyan-300">${esc(s.title)}:</span> ${esc(s.items.join(', '))}`).join('<br/>');
+        break;
+      case 'certs':
+        responseLine.innerHTML = CERTS.map(c => `• <span class="text-amber-400">${esc(c.title)}</span> (${esc(c.meta)})`).join('<br/>');
+        break;
+      case 'education':
+        responseLine.innerHTML = EDUCATION.map(e => `• ${esc(e.school)} — ${esc(e.degree)} (${esc(e.period)}) ${esc(e.detail)}`).join('<br/>');
+        break;
+      case 'contact':
+        responseLine.textContent = 'Email: rajeshkumar23112006@gmail.com | Phone: +91 7855021303 | LinkedIn: linkedin.com/in/k-rajesh-4ba36a2a4';
+        break;
+      case 'resume':
+        window.open('./K_Rajesh_Resume.pdf', '_blank', 'noopener,noreferrer');
+        responseLine.textContent = 'Opening K_Rajesh_Resume.pdf...';
+        break;
+      case 'theme':
+        if (['gold', 'cyan', 'purple'].includes(arg)) {
+          setAccent(arg);
+          responseLine.textContent = `Accent palette updated to "${arg}".`;
+        } else {
+          responseLine.className = 'pl-2 text-amber-300';
+          responseLine.textContent = 'Usage: theme gold | theme cyan | theme purple';
+        }
+        break;
+      case 'clear':
+        termBody.innerHTML = '';
+        return;
+      default:
+        responseLine.className = 'pl-2 text-red-400';
+        responseLine.textContent = `Unknown command "${inputVal}". Type "help" for available commands.`;
+    }
+    termBody.appendChild(responseLine);
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  termInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const val = this.value;
+      this.value = '';
+      runTerminalCmd(val);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (historyPtr < cmdHistory.length - 1) {
+        historyPtr++;
+        this.value = cmdHistory[historyPtr];
+      }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyPtr > 0) {
+        historyPtr--;
+        this.value = cmdHistory[historyPtr];
+      } else {
+        historyPtr = -1;
+        this.value = '';
+      }
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      const partial = this.value.trim().toLowerCase();
+      const match = termCommands.find(c => c.startsWith(partial));
+      if (match) this.value = match;
+    }
+  });
+
+  /* =========================================================
+     Command Palette (Ctrl+K / Cmd+K) + Global Hotkeys
+  ========================================================= */
+  const COMMAND_ACTIONS = [
+    { label: 'Go to Top / Hero', tag: 'Nav', run: () => document.getElementById('top').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Go to Internship Experience', tag: 'Nav', run: () => document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Go to Projects (OmniDrive AI, Agrica, Robotics, ML)', tag: 'Nav', run: () => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Inspect OmniDrive AI Architecture', tag: 'Project', run: () => openProjectModal('omnidrive-ai') },
+    { label: 'Focus Developer Terminal', tag: 'CLI', run: () => { document.getElementById('terminal-section').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => termInput.focus(), 350); } },
+    { label: 'Go to Skills', tag: 'Nav', run: () => document.getElementById('skills').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Go to Certifications (10 Verified)', tag: 'Nav', run: () => document.getElementById('certifications').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Copy Email (rajeshkumar23112006@gmail.com)', tag: 'Copy', run: () => copyText('rajeshkumar23112006@gmail.com', 'Email address') },
+    { label: 'Copy Phone (+91 7855021303)', tag: 'Copy', run: () => copyText('+91 7855021303', 'Phone number') },
+    { label: 'Open GitHub (Rajesh-kumar2)', tag: 'Link', run: () => window.open('https://github.com/Rajesh-kumar2', '_blank') },
+    { label: 'Switch Accent: Gold', tag: 'Theme', run: () => setAccent('gold') },
+    { label: 'Switch Accent: Cyan', tag: 'Theme', run: () => setAccent('cyan') },
+    { label: 'Switch Accent: Purple', tag: 'Theme', run: () => setAccent('purple') },
+    { label: 'Open / Print Resume PDF', tag: 'PDF', run: () => window.open('./K_Rajesh_Resume.pdf', '_blank', 'noopener,noreferrer') },
+  ];
+
+  let cmdSelectedIdx = 0;
+  let filteredCmds = [...COMMAND_ACTIONS];
+
+  function renderCmdResults() {
+    const list = document.getElementById('cmd-results');
+    if (!filteredCmds.length) {
+      list.innerHTML = `<div class="px-3 py-4 text-center" style="color:var(--muted-foreground)">No matching commands.</div>`;
+      return;
+    }
+    list.innerHTML = filteredCmds.map((c, idx) => `
+      <button type="button" onclick="executeCmdIndex(${idx})" class="w-full flex items-center justify-between px-3 py-2 rounded-md text-left transition-colors ${idx === cmdSelectedIdx ? 'text-[color:var(--primary)]' : 'text-[color:var(--foreground)]'}" style="background:${idx === cmdSelectedIdx ? 'color-mix(in oklch, var(--primary) 14%, transparent)' : 'transparent'}">
+        <span>${esc(c.label)}</span>
+        <span class="px-1.5 py-0.5 rounded text-[10px] border" style="border-color:var(--border); color:var(--muted-foreground)">${esc(c.tag)}</span>
+      </button>`).join('');
+  }
+
+  function openCommandPalette() {
+    const modal = document.getElementById('cmd-palette-modal');
+    const input = document.getElementById('cmd-input');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    input.value = '';
+    filteredCmds = [...COMMAND_ACTIONS];
+    cmdSelectedIdx = 0;
+    renderCmdResults();
+    setTimeout(() => input.focus(), 30);
+  }
+
+  function closeCommandPalette() {
+    const modal = document.getElementById('cmd-palette-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function executeCmdIndex(idx) {
+    const item = filteredCmds[idx];
+    closeCommandPalette();
+    if (item) item.run();
+  }
+
+  document.getElementById('cmd-palette-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'cmd-palette-modal') closeCommandPalette();
+  });
+
+  document.getElementById('cmd-input').addEventListener('input', function() {
+    const q = this.value.trim().toLowerCase();
+    filteredCmds = COMMAND_ACTIONS.filter(c => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+    cmdSelectedIdx = 0;
+    renderCmdResults();
+  });
+
+  document.getElementById('cmd-input').addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (filteredCmds.length) { cmdSelectedIdx = (cmdSelectedIdx + 1) % filteredCmds.length; renderCmdResults(); }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (filteredCmds.length) { cmdSelectedIdx = (cmdSelectedIdx - 1 + filteredCmds.length) % filteredCmds.length; renderCmdResults(); }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      executeCmdIndex(cmdSelectedIdx);
+    } else if (e.key === 'Escape') {
+      closeCommandPalette();
+    }
+  });
+
+  const categorySequence = ['all', 'cloud', 'robotics', 'ml'];
+  let currentSequenceIdx = 0;
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const isOpen = !document.getElementById('cmd-palette-modal').classList.contains('hidden');
+      isOpen ? closeCommandPalette() : openCommandPalette();
+      return;
+    }
+    if (e.key === 'Escape') {
+      closeCommandPalette();
+      closeProjectModal();
+      return;
+    }
+    if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+
+    const keyTriggered = e.key.toLowerCase();
+    if (keyTriggered === 't') {
+      e.preventDefault();
+      document.getElementById('terminal-section')?.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => termInput.focus(), 400);
+    } else if (keyTriggered === 'p') {
+      e.preventDefault();
+      currentSequenceIdx = (currentSequenceIdx + 1) % categorySequence.length;
+      filterProjects(categorySequence[currentSequenceIdx]);
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
 </script>
 </body>
 </html>
-<script async data-explicit-opt-in="true" data-cookie-opt-in="true" data-deployment-id="dpl_2CW2juNQqiGgqQSqL6dr3daMQPp2" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
